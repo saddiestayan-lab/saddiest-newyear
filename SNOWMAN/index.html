@@ -90,29 +90,7 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
   </div>
 </section>
 
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  // home section ko show karo, humare HUD buttons ko thoda kam prominent kar do
-  // jab tak user scroll na kare — HUD buttons sirf home hero se kaam karte hain
-  var home = document.getElementById('saddiest-home');
-  var hudR = document.getElementById('hud-top-right');
-  var hudC = document.getElementById('hud-top-center');
-  if (home) {
-    // home visible hone pe HUD buttons hide — home ke buttons kaafi hain
-    home.addEventListener('scroll', function(){}, {passive: true});
-    // agar user home pe hai (top pe), HUD chhupao
-    function checkPos(){
-      var y = window.scrollY || window.pageYOffset || 0;
-      var hideHud = y < 200;
-      [hudR, hudC].forEach(function(el){
-        if (el) el.style.opacity = hideHud ? '0' : '1';
-      });
-    }
-    window.addEventListener('scroll', checkPos, {passive: true});
-    checkPos();
-  }
-});
-</script>
+
 
 
   <!-- Full-Screen 3D WebGL Canvas Container -->
@@ -448,6 +426,30 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(()=>{});
   });
 }
+</script>
+
+
+<script id="saddiest-home-fix">
+document.addEventListener('DOMContentLoaded', function(){
+  // make sure buttons work — direct event binding
+  var bW = document.querySelector('#saddiest-home .home-btn.primary');
+  var bP = document.querySelector('#saddiest-home .home-btn.gold');
+  if (bW) bW.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var btn = document.getElementById('btn-wishes');
+    if (btn) btn.click();
+  });
+  if (bP) bP.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var btn = document.getElementById('btn-princess');
+    if (btn) btn.click();
+  });
+  // scroll allowed
+  document.documentElement.style.overflowY = 'auto';
+  document.body.style.overflowY = 'auto';
+  document.documentElement.style.height = 'auto';
+  document.body.style.height = 'auto';
+});
 </script>
 
 </body>

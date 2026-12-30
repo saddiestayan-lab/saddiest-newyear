@@ -486,3 +486,94 @@ body { font-size: 16px; }
   .wish-card, .lock-card, .setup-card, .love-card { padding: 32px 22px !important; }
   #saddiest-home .home-hero { padding: 26px 22px; }
 }
+
+/* ═══ FIX: compact home hero + visible CTA ═══ */
+#saddiest-home {
+  min-height: auto !important;
+  padding: 30px 20px 60px !important;
+  position: relative !important;
+  z-index: 5 !important;
+  pointer-events: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#saddiest-home .home-hero {
+  padding: 28px 26px !important;
+  max-width: 560px !important;
+  width: 100% !important;
+  background: rgba(18, 22, 38, 0.72) !important;
+  backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255,255,255,0.18) !important;
+  border-radius: 20px !important;
+  text-align: center !important;
+}
+
+#saddiest-home .home-title {
+  font-size: clamp(26px, 6vw, 42px) !important;
+  margin: 0 0 8px !important;
+}
+
+#saddiest-home .home-sub {
+  font-size: 13px !important;
+  margin: 0 0 14px !important;
+  letter-spacing: 2px !important;
+}
+
+#saddiest-home .home-desc {
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  margin: 0 0 18px !important;
+}
+
+#saddiest-home .home-cta {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  margin-top: 8px !important;
+}
+
+#saddiest-home .home-btn {
+  padding: 15px 24px !important;
+  font-size: 13px !important;
+  width: 100% !important;
+  border-radius: 12px !important;
+  transition: transform .2s ease, box-shadow .3s ease !important;
+}
+
+#saddiest-home .home-btn:active {
+  transform: scale(0.97) !important;
+}
+
+/* home ke bina scroll — fixed canvas ke peeche hero visible */
+#saddiest-home {
+  margin-top: 0 !important;
+}
+
+/* fix: overlay z-index sabse upar rahe */
+.overlay-root {
+  z-index: 4000 !important;
+}
+
+/* HUD buttons visible — home pe bhi, kyunki hero buttons chhote hain */
+#hud-top-right, #hud-top-center {
+  opacity: 1 !important;
+  z-index: 3500 !important;
+}
+
+@media (max-width: 640px) {
+  #saddiest-home {
+    padding: 20px 14px 40px !important;
+  }
+  #saddiest-home .home-hero {
+    padding: 22px 18px !important;
+  }
+  #saddiest-home .home-title {
+    font-size: 26px !important;
+  }
+  #saddiest-home .home-desc {
+    font-size: 13px !important;
+  }
+}
