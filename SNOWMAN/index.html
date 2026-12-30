@@ -318,5 +318,51 @@ body:not(.saddiest-admin) #controls-panel { display:none !important; }
 })();
 </script>
 
+
+<!-- ═══ LOADING SCREEN ═══ -->
+<div id="saddiest-loader">
+  <div class="loader-snow">❄</div>
+  <div class="loader-text">SADDIEST ERA</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- ═══ CHAT BUBBLES (decorative, princess bg) ═══ -->
+<div id="saddiest-chat" style="position:fixed;inset:0;z-index:2050;pointer-events:none;display:none;">
+  <div class="chat-bubble left" style="top:14%;left:6%;animation-delay:0s;">i miss you 🥺</div>
+  <div class="chat-bubble right" style="top:24%;right:7%;animation-delay:1.2s;">same babe ❤️</div>
+  <div class="chat-bubble left" style="top:52%;left:4%;animation-delay:2.4s;">you're my fav person</div>
+  <div class="chat-bubble right" style="top:64%;right:9%;animation-delay:3.1s;">forever & always 💍</div>
+  <div class="chat-bubble left" style="top:80%;left:8%;animation-delay:4.2s;">good night love 🌙</div>
+</div>
+
+<script id="saddiest-loader-js">
+(function(){
+  var loader = document.getElementById('saddiest-loader');
+  function hideLoader(){
+    if (loader && !loader.classList.contains('done')) {
+      loader.classList.add('done');
+      setTimeout(function(){ if (loader && loader.parentNode) loader.parentNode.removeChild(loader); }, 900);
+    }
+  }
+  window.addEventListener('load', function(){ setTimeout(hideLoader, 600); });
+  setTimeout(hideLoader, 4500); // safety
+})();
+</script>
+
+
+<script id="saddiest-chat-js">
+(function(){
+  var chat = document.getElementById('saddiest-chat');
+  if (!chat) return;
+  // use MutationObserver to track princess-root visibility
+  var pr = document.getElementById('princess-root');
+  if (!pr) return;
+  var obs = new MutationObserver(function(){
+    chat.style.display = pr.classList.contains('hidden') ? 'none' : 'block';
+  });
+  obs.observe(pr, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+
 </body>
 </html>
