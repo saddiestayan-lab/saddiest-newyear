@@ -19,6 +19,41 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/settings.css" />
+  <link rel="stylesheet" href="css/wishes.css">
+
+
+
+
+<style id="saddiest-ui-gate">
+/* HUD buttons always visible (admin + user both) */
+#hud-top-right, #hud-top-center, #hud-channel { display: flex !important; }
+
+/* non-admin: original controls hide */
+body:not(.saddiest-admin) .app-header,
+body:not(.saddiest-admin) #header,
+body:not(.saddiest-admin) .top-bar,
+body:not(.saddiest-admin) .brand,
+body:not(.saddiest-admin) .title-bar,
+body:not(.saddiest-admin) .top-controls,
+body:not(.saddiest-admin) .top-right,
+body:not(.saddiest-admin) #top-right,
+body:not(.saddiest-admin) .icon-bar,
+body:not(.saddiest-admin) .controls-top,
+body:not(.saddiest-admin) .nav-icons,
+body:not(.saddiest-admin) .audio-bar,
+body:not(.saddiest-admin) .music-player,
+body:not(.saddiest-admin) .player-bar,
+body:not(.saddiest-admin) #audio-bar,
+body:not(.saddiest-admin) #player,
+body:not(.saddiest-admin) .bottom-bar,
+body:not(.saddiest-admin) .player-controls,
+body:not(.saddiest-admin) .settings-panel,
+body:not(.saddiest-admin) .drawer,
+body:not(.saddiest-admin) .winter-controls,
+body:not(.saddiest-admin) #settings,
+body:not(.saddiest-admin) #controls-panel { display:none !important; }
+</style>
+
 </head>
 <body>
 
@@ -93,6 +128,185 @@
   <script src="js/ui.js"></script>
   <!-- 11. Application Bootstrap & Intro Transition -->
   <script src="js/main.js"></script>
+
+<!-- HUD -->
+<div id="hud-top-right">
+  <button id="btn-wishes" class="glass-btn">WISHES BY SADDIEST</button>
+</div>
+<div id="hud-top-center">
+  <button id="btn-princess" class="glass-btn gold">SPECIAL SECTION FOR MY PRINCESS</button>
+</div>
+
+<!-- FLOW A -->
+<div id="wish-root" class="overlay-root hidden">
+  <section class="wish-layer" id="wish-l1">
+    <div class="wish-card glass">
+      <h1 class="layer-title">HAPPY NEW YEAR QT</h1>
+      <p class="layer-sub">HOPE YOU ENJOY THERE</p>
+      <div class="tulip-wrap">
+        <svg viewBox="0 0 200 340" class="tulip">
+          <defs>
+            <radialGradient id="petal" cx="50%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#ffd1e8"/><stop offset="55%" stop-color="#ff7ab8"/><stop offset="100%" stop-color="#c92c74"/>
+            </radialGradient>
+            <linearGradient id="stem" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#7cb342"/><stop offset="100%" stop-color="#33691e"/>
+            </linearGradient>
+          </defs>
+          <path d="M100 320 C 98 250 102 200 100 130" stroke="url(#stem)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M100 250 C 60 240 40 210 38 175 C 60 190 85 215 100 250 Z" fill="#558b2f"/>
+          <path d="M100 230 C 140 220 162 195 165 165 C 140 180 118 200 100 230 Z" fill="#689f38"/>
+          <path d="M100 40 C 55 55 45 115 62 145 C 78 160 92 150 100 140 Z" fill="url(#petal)" opacity="0.85"/>
+          <path d="M100 40 C 145 55 155 115 138 145 C 122 160 108 150 100 140 Z" fill="url(#petal)" opacity="0.85"/>
+          <path d="M100 45 C 78 60 72 105 85 140 C 92 145 100 140 100 135 C 100 140 108 145 115 140 C 128 105 122 60 100 45 Z" fill="url(#petal)"/>
+          <ellipse cx="100" cy="128" rx="6" ry="4" fill="#5d1a3d"/>
+        </svg>
+      </div>
+      <button class="big-btn" data-wish-next="wish-l2">SADDIEST ERA SPECIAL MEMBERS SUBSCRIPTION</button>
+    </div>
+  </section>
+
+  <section class="wish-layer hidden" id="wish-l2">
+    <div class="wish-card glass wide">
+      <h2 class="layer-title">HAPPY NEW YEAR CUTIE</h2>
+      <div class="layer-body">
+        <p>HOPE YOU FULFILLED YOUR DREAMS IN THIS YEAR .</p>
+        <p>GOD GAVE YOU JOY, HAPPYNESS , AND EVERY THING WHAT YOU WANT .</p>
+        <p>AND THANK YOU FOR JOINING "SADDIEST ERA"</p>
+        <p>FOR ME EVERY MEMEBER ÌS IMPORTANT OF THAT NETWORK, EMPIRE, CHANNEL, GROUP.</p>
+        <p>WISH YOU VERY VERY HAPPY NEW YEAR.</p>
+      </div>
+      <button class="big-btn" data-wish-next="wish-l3">ENTER THE PARTY</button>
+    </div>
+  </section>
+
+  <section class="wish-layer hidden" id="wish-l3">
+    <canvas id="party-canvas"></canvas>
+    <div class="party-hint">tap &amp; drag to look around</div>
+    <button class="big-btn party-btn" data-wish-next="wish-l4">CLAIM YOUR GIFT</button>
+  </section>
+
+  <section class="wish-layer hidden" id="wish-l4">
+    <div class="envelope-stage">
+      <div class="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body"></div>
+        <div class="envelope-sheet">
+          <h3>HAPPY NEW YEAR LORD NICK</h3>
+          <p>THIS YEARS BRING HAPPINESS LOVE AND JOY IN YOUR LIFE .</p>
+          <p>AND GOD GAVE YOU STRENGTH AND BEAUTY MORE ..</p>
+          <p>GOD DO COMPLETE YOUR ALL WISHES</p>
+          <p>I'M A SUBSCRIBER OF YOUR CHANNEL</p>
+        </div>
+      </div>
+    </div>
+    <button class="big-btn" id="btn-claim-final">SEND WISHES TO OWNER AND CLAIM YOUR NEW YEAR FILE</button>
+  </section>
+
+  <section class="wish-layer hidden" id="wish-setup">
+    <div class="setup-card glass">
+      <div class="file-icon" aria-hidden="true">📄</div>
+      <h3>SETUP</h3>
+      <ol class="setup-steps">
+        <li>OPEN FILE IN TERMUX / PYDROID</li>
+        <li>RUN FILE</li>
+        <li>ENTER YOUR TELEGRAM USER ID</li>
+        <li>ENTER YOUR TELEGRAM BOT TOKEN</li>
+        <li>WAIT FOR HIT</li>
+      </ol>
+      <div class="tips">
+        <p>SPECIAL TIP : USE PYDROID / TERMUX ARM32BIT</p>
+        <p>: DONT USE VPN</p>
+        <p>: IF STUCK YOUR FILE CHANGE MOBILE DATA TO WIFI | WIFI TO MOBILE DATA</p>
+        <p>: USE RESIDENCIAL PROXIES FOR FAST HIT</p>
+      </div>
+      <a id="download-link" class="big-btn gold" href="assets/gift.py" download="newyear_gift.py">DOWNLOAD NEW YEAR FILE</a>
+      <button class="ghost-btn" id="btn-close-wishes">CLOSE</button>
+    </div>
+  </section>
+</div>
+
+<!-- FLOW B -->
+<div id="princess-root" class="overlay-root hidden">
+  <section class="wish-layer" id="princess-lock">
+    <div class="lock-card glass">
+      <h2 class="layer-title">WHEN LORD NICK BORN ?</h2>
+      <div class="date-row">
+        <select id="d-birth" class="date-sel"></select>
+        <span>|</span>
+        <select id="m-birth" class="date-sel"></select>
+        <span>|</span>
+        <select id="y-birth" class="date-sel"></select>
+      </div>
+      <button class="big-btn" id="btn-unlock">UNLOCK</button>
+      <p class="lock-error hidden" id="lock-error">WRONG DATE — TRY AGAIN</p>
+      <button class="ghost-btn" id="btn-princess-close">BACK</button>
+    </div>
+  </section>
+
+  <section class="wish-layer hidden" id="princess-hub">
+    <button class="big-btn gold note-btn" id="btn-note">SPECIAL NOTE</button>
+    <div class="quote-grid" id="quote-grid"></div>
+  </section>
+
+  <section class="wish-layer hidden" id="princess-note">
+    <div class="heart-stage" id="heart-stage">
+      <div class="big-heart" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <path d="M100 180 C 30 120 20 60 60 40 C 80 30 95 45 100 60 C 105 45 120 30 140 40 C 180 60 170 120 100 180 Z" fill="#ff2d6f" stroke="#ffd1e8" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="always-text hidden" id="always-text">
+      <span>I</span><span> </span><span>a</span><span>l</span><span>w</span><span>a</span><span>y</span><span>s</span><span> </span><span>l</span><span>o</span><span>v</span><span>e</span><span> </span><span>y</span><span>o</span><span>u</span>
+    </div>
+    <div class="love-card glass hidden" id="love-card">
+      <h2>HAPPY NEW YEAR BABE</h2>
+      <p>I BORN IN 2009</p>
+      <p>BUT I REALLY FEEL MY LIFE WHEN I MEET YOU</p>
+      <p>THANK YOU FOR ENTER MY LIFE</p>
+      <p>MAKE MY LIFE BETTER JOYFULL AND LOVELY</p>
+      <p>I ALWAYS LOVE YOU , CARE YOU, MISS YOU , HUG YOU , KISS YOU , WITH SEX YOU , AND ALSO MARRIAGE WITH YOU</p>
+      <p class="final-line">LOVE YOU SO MUCH</p>
+    </div>
+  </section>
+</div>
+
+<script type="module" src="js/wishes.js"></script>
+<script type="module" src="js/princess.js"></script>
+
+
+
+
+
+
+<script id="saddiest-gate-js">
+(function(){
+  var isAdmin = new URLSearchParams(location.search).has('admin');
+  if (isAdmin) document.body.classList.add('saddiest-admin');
+
+  // bgm: existing audio autoplay + loop
+  function startBgm(){
+    var audio = document.querySelector('audio');
+    if (audio) {
+      audio.loop = true;
+      audio.volume = 0.6;
+      audio.play().catch(function(){});
+      return true;
+    }
+    if (window.audio && typeof window.audio.play === 'function') {
+      try { window.audio.loop = true; window.audio.volume = 0.6; window.audio.play(); } catch(e){}
+    }
+    return false;
+  }
+  document.addEventListener('click', startBgm, { once: true });
+  document.addEventListener('touchstart', startBgm, { once: true });
+  setTimeout(startBgm, 900);
+})();
+</script>
+
+
+
 
 </body>
 </html>
