@@ -24,34 +24,36 @@
 
 
 
-<style id="saddiest-ui-gate">
-/* HUD buttons always visible (admin + user both) */
-#hud-top-right, #hud-top-center, #hud-channel { display: flex !important; }
 
-/* non-admin: original controls hide */
-body:not(.saddiest-admin) .app-header,
-body:not(.saddiest-admin) #header,
-body:not(.saddiest-admin) .top-bar,
-body:not(.saddiest-admin) .brand,
-body:not(.saddiest-admin) .title-bar,
-body:not(.saddiest-admin) .top-controls,
-body:not(.saddiest-admin) .top-right,
-body:not(.saddiest-admin) #top-right,
-body:not(.saddiest-admin) .icon-bar,
-body:not(.saddiest-admin) .controls-top,
-body:not(.saddiest-admin) .nav-icons,
-body:not(.saddiest-admin) .audio-bar,
-body:not(.saddiest-admin) .music-player,
-body:not(.saddiest-admin) .player-bar,
-body:not(.saddiest-admin) #audio-bar,
-body:not(.saddiest-admin) #player,
-body:not(.saddiest-admin) .bottom-bar,
-body:not(.saddiest-admin) .player-controls,
+
+
+<style id="saddiest-ui-gate">
+/* ═══ non-admin: hide ALL original UI ═══ */
+body:not(.saddiest-admin) aside,
+body:not(.saddiest-admin) aside.panel,
+body:not(.saddiest-admin) .panel,
 body:not(.saddiest-admin) .settings-panel,
-body:not(.saddiest-admin) .drawer,
 body:not(.saddiest-admin) .winter-controls,
-body:not(.saddiest-admin) #settings,
-body:not(.saddiest-admin) #controls-panel { display:none !important; }
+body:not(.saddiest-admin) #lyrics-container,
+body:not(.saddiest-admin) #lyric-active,
+body:not(.saddiest-admin) #lyric-active-text,
+body:not(.saddiest-admin) #lyric-next,
+body:not(.saddiest-admin) #lyric-prev,
+body:not(.saddiest-admin) #intro-overlay,
+body:not(.saddiest-admin) #btn-enter-winter,
+body:not(.saddiest-admin) .music-bar,
+body:not(.saddiest-admin) .audio-bar,
+body:not(.saddiest-admin) .player-bar,
+body:not(.saddiest-admin) .bottom-bar { display: none !important; }
+
+/* every button not ours gets hidden */
+body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-close-wishes):not(#btn-claim-final):not(#btn-unlock):not(#btn-note):not(#btn-princess-close):not([data-wish-next]) {
+  display: none !important;
+}
+
+/* humare HUD buttons + overlays always visible */
+#hud-top-right, #hud-top-center { display: flex !important; }
+#webgl-canvas-container { display: block !important; }
 </style>
 
 </head>
