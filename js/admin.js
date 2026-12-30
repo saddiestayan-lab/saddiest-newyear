@@ -1,4 +1,4 @@
-const ADMIN_SECRET = 'saddiest_era_secret_2027';
+const ADMIN_SECRET = 'SADDIESTXNICK2027';
 const STORAGE_KEY = 'saddiest_admin_data';
 const LOG_KEY = 'saddiest_wish_log';
 const DEFAULT_CONTENT = {
