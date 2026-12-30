@@ -67,8 +67,53 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
 <link rel="manifest" href="manifest.json">
 <script defer data-domain="saddiestayan-lab.github.io" src="https://plausible.io/js/script.js"></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://plausible.io https://accounts.google.com; img-src 'self' data: https:; media-src 'self' data:; connect-src 'self' https://saddiest-wish.rihaankhan1024.workers.dev https://plausible.io">
+
+<style>
+  html, body { overflow-y: auto !important; overflow-x: hidden !important; }
+</style>
 </head>
 <body>
+
+<!-- ═══ HOME / LANDING SECTION (scrollable hero) ═══ -->
+<section id="saddiest-home">
+  <div class="home-hero">
+    <h1 class="home-title">SADDIEST ERA</h1>
+    <p class="home-sub">New Year 2027 · 1M+ Special</p>
+    <p class="home-desc">
+      Step into a winter night ✦ snowfall dancing on Sia's melody ✦<br>
+      A special wish is waiting for you. Tap below to begin.
+    </p>
+    <div class="home-cta">
+      <button class="home-btn primary" onclick="document.getElementById('btn-wishes').click()">🎁 OPEN WISHES</button>
+      <button class="home-btn gold" onclick="document.getElementById('btn-princess').click()">👑 PRINCESS SECTION</button>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  // home section ko show karo, humare HUD buttons ko thoda kam prominent kar do
+  // jab tak user scroll na kare — HUD buttons sirf home hero se kaam karte hain
+  var home = document.getElementById('saddiest-home');
+  var hudR = document.getElementById('hud-top-right');
+  var hudC = document.getElementById('hud-top-center');
+  if (home) {
+    // home visible hone pe HUD buttons hide — home ke buttons kaafi hain
+    home.addEventListener('scroll', function(){}, {passive: true});
+    // agar user home pe hai (top pe), HUD chhupao
+    function checkPos(){
+      var y = window.scrollY || window.pageYOffset || 0;
+      var hideHud = y < 200;
+      [hudR, hudC].forEach(function(el){
+        if (el) el.style.opacity = hideHud ? '0' : '1';
+      });
+    }
+    window.addEventListener('scroll', checkPos, {passive: true});
+    checkPos();
+  }
+});
+</script>
+
 
   <!-- Full-Screen 3D WebGL Canvas Container -->
   <div id="webgl-canvas-container" aria-label="3D Winter Night Canvas"></div>

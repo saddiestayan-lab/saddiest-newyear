@@ -305,3 +305,184 @@ button:focus-visible, a:focus-visible, select:focus-visible {
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ═══ BIGGER UI + SCROLLABLE PAGE ═══ */
+html, body {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+/* canvas — fixed behind, scroll ke saath background jaisa */
+#webgl-canvas-container,
+canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
+/* HUD buttons — scroll pe bhi fixed */
+#hud-top-right, #hud-top-center {
+  position: fixed !important;
+  z-index: 3000 !important;
+}
+
+/* bigger base */
+body { font-size: 16px; }
+
+/* bigger HUD buttons */
+.glass-btn {
+  font-size: 13px !important;
+  padding: 12px 20px !important;
+  letter-spacing: 2px !important;
+}
+
+/* bigger cards — mobile pe comfortably readable */
+.wish-card, .lock-card, .setup-card, .love-card {
+  padding: 44px 34px !important;
+  max-width: 620px !important;
+}
+.wish-card.wide { max-width: 720px !important; }
+
+/* bigger titles */
+.layer-title { font-size: clamp(26px, 5.5vw, 42px) !important; }
+.layer-sub { font-size: 14px !important; }
+.layer-body p { font-size: 16px !important; line-height: 1.9 !important; }
+
+/* bigger buttons */
+.big-btn {
+  font-size: 14px !important;
+  padding: 18px 34px !important;
+  letter-spacing: 2.5px !important;
+}
+
+/* bigger date selects */
+.date-sel {
+  font-size: 18px !important;
+  padding: 14px 18px !important;
+  min-width: 88px !important;
+}
+
+/* bigger quote cards */
+.quote-card { font-size: 13px !important; padding: 22px 18px !important; }
+
+/* bigger love-card */
+.love-card h2 { font-size: clamp(24px, 5vw, 38px) !important; }
+.love-card p { font-size: 15px !important; line-height: 2 !important; }
+.love-card .final-line { font-size: 17px !important; }
+
+/* bigger always-text */
+.always-text { font-size: clamp(30px, 7vw, 60px) !important; letter-spacing: 8px !important; }
+
+/* bigger heart */
+.heart-stage { width: 200px !important; height: 200px !important; }
+
+/* bigger tulip */
+.tulip-wrap { width: 200px !important; height: 320px !important; }
+
+/* bigger envelope */
+.envelope-stage { width: min(540px, 94vw) !important; }
+.envelope-sheet { font-size: 13px !important; padding: 24px 20px !important; }
+.envelope-sheet h3 { font-size: 16px !important; }
+
+/* bigger setup steps */
+.setup-steps { font-size: 15px !important; line-height: 2.2 !important; }
+.tips { font-size: 13px !important; line-height: 2 !important; }
+
+/* overlay root — ab scroll ho sakta hai */
+.overlay-root {
+  position: fixed !important;
+  inset: 0 !important;
+  overflow-y: auto !important;
+  align-items: flex-start !important;
+  padding: 80px 20px 40px !important;
+}
+#princess-hub { padding: 100px 24px 40px !important; }
+#princess-note { padding: 60px 20px !important; }
+
+/* home/landing section — scrollable page ke liye */
+#saddiest-home {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 40px 20px 80px;
+  text-align: center;
+  color: #f4f7ff;
+  pointer-events: none;
+}
+#saddiest-home .home-hero {
+  pointer-events: auto;
+  background: rgba(18, 22, 38, 0.35);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 24px;
+  padding: 36px 32px;
+  max-width: 720px;
+  box-shadow: 0 20px 70px rgba(0,0,0,0.5);
+}
+#saddiest-home .home-title {
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(32px, 7vw, 62px);
+  letter-spacing: 4px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffd1e8, #fff, #ffd1e8);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 12px;
+  animation: shimmer 4s linear infinite;
+}
+#saddiest-home .home-sub {
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin: 0 0 18px;
+}
+#saddiest-home .home-desc {
+  font-size: 15px;
+  line-height: 1.8;
+  opacity: 0.9;
+  margin: 0 0 22px;
+}
+#saddiest-home .home-cta {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#saddiest-home .home-btn {
+  padding: 16px 28px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-family: "Orbitron", sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+#saddiest-home .home-btn.primary {
+  background: linear-gradient(135deg, #ff2d6f, #b0155c);
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(255,45,111,0.5);
+}
+#saddiest-home .home-btn.gold {
+  background: linear-gradient(135deg, #ffc857, #c98a1a);
+  color: #1b1200;
+  box-shadow: 0 8px 28px rgba(255,200,87,0.55);
+}
+@media (max-width: 640px) {
+  .glass-btn { font-size: 11px !important; padding: 9px 12px !important; }
+  .wish-card, .lock-card, .setup-card, .love-card { padding: 32px 22px !important; }
+  #saddiest-home .home-hero { padding: 26px 22px; }
+}
