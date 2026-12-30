@@ -295,3 +295,13 @@ body:not(.saddiest-admin) .drawer,
 body:not(.saddiest-admin) .winter-controls,
 body:not(.saddiest-admin) #settings,
 body:not(.saddiest-admin) #controls-panel { display: none !important; }
+
+/* ═══ ACCESSIBILITY ═══ */
+button:focus-visible, a:focus-visible, select:focus-visible {
+  outline: 3px solid #ffc857;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

@@ -65,6 +65,8 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
 <meta name="theme-color" content="#04060f">
 
 <link rel="manifest" href="manifest.json">
+<script defer data-domain="saddiestayan-lab.github.io" src="https://plausible.io/js/script.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://plausible.io https://accounts.google.com; img-src 'self' data: https:; media-src 'self' data:; connect-src 'self' https://saddiest-wish.rihaankhan1024.workers.dev https://plausible.io">
 </head>
 <body>
 
@@ -142,10 +144,10 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
 
 <!-- HUD -->
 <div id="hud-top-right">
-  <button id="btn-wishes" class="glass-btn">WISHES BY SADDIEST</button>
+  <button id="btn-wishes" aria-label="Open Wishes by Saddiest" class="glass-btn">WISHES BY SADDIEST</button>
 </div>
 <div id="hud-top-center">
-  <button id="btn-princess" class="glass-btn gold">SPECIAL SECTION FOR MY PRINCESS</button>
+  <button id="btn-princess" aria-label="Open Princess section" class="glass-btn gold">SPECIAL SECTION FOR MY PRINCESS</button>
 </div>
 
 <!-- FLOW A -->
@@ -211,8 +213,20 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
         </div>
       </div>
     </div>
-    <button class="big-btn" id="btn-claim-final">SEND WISHES TO OWNER AND CLAIM YOUR NEW YEAR FILE</button>
-  </section>
+    <button class="big-btn" id="btn-claim-final" aria-label="Send wish and claim file" aria-label="Send wishes to owner and claim file">SEND WISHES TO OWNER AND CLAIM YOUR NEW YEAR FILE</button>
+  
+<div style="margin-top:14px;">
+  <button class="big-btn gold" id="btn-share" style="background:linear-gradient(135deg,#4a90e2,#2c3e6f);border-color:#a8d4ff;font-size:12px;padding:12px 20px;">✦ SHARE THIS WISH</button>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var b = document.getElementById('btn-share');
+  if (b) b.addEventListener('click', function(){
+    if (window.saddiestShare) window.saddiestShare('SADDIEST');
+  });
+});
+</script>
+</section>
 
   <section class="wish-layer hidden" id="wish-setup">
     <div class="setup-card glass">
@@ -249,14 +263,14 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
         <span>|</span>
         <select id="y-birth" class="date-sel"></select>
       </div>
-      <button class="big-btn" id="btn-unlock">UNLOCK</button>
+      <button class="big-btn" id="btn-unlock" aria-label="Unlock princess section">UNLOCK</button>
       <p class="lock-error hidden" id="lock-error">WRONG DATE — TRY AGAIN</p>
       <button class="ghost-btn" id="btn-princess-close">BACK</button>
     </div>
   </section>
 
   <section class="wish-layer hidden" id="princess-hub">
-    <button class="big-btn gold note-btn" id="btn-note">SPECIAL NOTE</button>
+    <button class="big-btn gold note-btn" id="btn-note" aria-label="Open special note">SPECIAL NOTE</button>
     <div class="quote-grid" id="quote-grid"></div>
   </section>
 
