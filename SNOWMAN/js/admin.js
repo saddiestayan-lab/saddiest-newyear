@@ -105,3 +105,9 @@ window.openAdmin = function(pass){
 };
 window.closeAdmin = function(){ localStorage.removeItem('saddiest_admin'); document.body.classList.remove('saddiest-admin'); location.reload(); };
 document.addEventListener('DOMContentLoaded', applyContent);
+
+
+// auto-open dashboard if admin + ?dash
+if (localStorage.getItem('saddiest_admin') === '1' && location.search.includes('dash')) {
+  document.addEventListener('DOMContentLoaded', () => setTimeout(openDashboard, 500));
+}

@@ -1,3 +1,4 @@
+function track(e,p){ if(window.plausible) window.plausible(e,{props:p}); }
 import { burstHearts } from './particles.js';
 // language: JavaScript (ES module), file: js/princess.js
 // Flow B — princess password lock, 4×4 quotes hub, heart-break final note
@@ -64,6 +65,7 @@ function buildDateSelects() {
 }
 
 btnUnlock.addEventListener('click', () => {
+  track('princess_unlock_attempt');
   const d = parseInt(dSel.value, 10);
   const m = parseInt(mSel.value, 10);
   const y = parseInt(ySel.value, 10);

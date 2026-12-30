@@ -64,6 +64,7 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04060f">
 
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
 
@@ -379,6 +380,15 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
 <script>
 window.addEventListener('error', function(e){ console.error('[saddiest]', e.message); });
 window.addEventListener('unhandledrejection', function(e){ console.error('[saddiest]', e.reason); });
+</script>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
 </script>
 
 </body>

@@ -15,6 +15,11 @@ const btnClaim  = document.getElementById('btn-claim-final');
 
 let partyStarted = false;
 
+function track(event, props){ if (window.plausible) window.plausible(event, { props }); }
+btnOpen.addEventListener('click', () => track('wishes_opened'));
+btnClaim.addEventListener('click', () => track('wish_claimed'));
+
+
 btnOpen.addEventListener('click', () => {
   root.classList.remove('hidden');
   showLayer('wish-l1');
