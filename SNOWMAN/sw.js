@@ -1,4 +1,4 @@
-const CACHE = 'saddiest-v2';
+const CACHE = 'saddiest-v1798648448';
 const ASSETS = ['./index.html','./css/wishes.css','./js/wishes.js','./js/princess.js','./js/party3d.js','./js/particles.js','./js/admin.js','./js/share.js'];
 
 self.addEventListener('install', e => {
