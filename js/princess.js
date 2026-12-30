@@ -1,3 +1,4 @@
+import { burstHearts } from './particles.js';
 // language: JavaScript (ES module), file: js/princess.js
 // Flow B — princess password lock, 4×4 quotes hub, heart-break final note
 
@@ -103,7 +104,8 @@ function buildHub() {
   });
 }
 
-btnNote.addEventListener('click', () => {
+btnNote.addEventListener('click', (e) => {
+  burstHearts(e.clientX||innerWidth/2, e.clientY||innerHeight/2);
   showLayer('princess-note');
   playNoteSequence();
 });

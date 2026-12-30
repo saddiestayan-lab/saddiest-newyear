@@ -6,9 +6,25 @@ const THREE = window.THREE || (window.THREE = {});
 let renderer, scene, camera, rafId, resizeHandler;
 let couples = [];
 let clock;
+
+let audioCtx=null, analyser=null, freqData=null;
+function initAudioReact(){
+  try{
+    const a=document.querySelector('audio');
+    if(!a||audioCtx)return;
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const src=audioCtx.createMediaElementSource(a);
+    analyser=audioCtx.createAnalyser(); analyser.fftSize=64;
+    freqData=new Uint8Array(analyser.frequencyBinCount);
+    src.connect(analyser); analyser.connect(audioCtx.destination);
+  }catch(e){}
+}
+function getBass(){ if(!analyser)return 0; analyser.getByteFrequencyData(freqData); return freqData[0]/255; }
+
 let mouseDown = false, lastX = 0, lastY = 0, targetRotY = 0;
 
 export function openPartyScene(canvas) {
+  initAudioReact();
   if (renderer) return;
 
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -184,6 +200,7 @@ function addSnowfall(parentScene) {
 }
 
 function animate() {
+  const bass = getBass();
   rafId = requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
 
@@ -191,7 +208,7 @@ function animate() {
   if (snow) {
     const pos = snow.userData.positions;
     for (let i = 0; i < pos.length; i += 3) {
-      pos[i + 1] -= 0.03;
+      pos[i + 1] -= 0.03 + bass * 0.25;
       if (pos[i + 1] < 0) pos[i + 1] = 25;
     }
     snow.geometry.attributes.position.needsUpdate = true;

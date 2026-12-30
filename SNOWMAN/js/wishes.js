@@ -2,6 +2,7 @@
 // Flow A — wishes overlay. Telegram via Cloudflare Worker (token server-side).
 
 import { openPartyScene, closePartyScene } from './party3d.js';
+import { burstConfetti } from './particles.js';
 
 const WORKER_URL = "https://saddiest-wish.rihaankhan1024.workers.dev";
 const WORKER_KEY = "saddiest_era_2027_9f3a7c1e";   // worker side secret — dono jagah same
@@ -43,7 +44,8 @@ function showLayer(id) {
   }
 }
 
-btnClaim.addEventListener('click', async () => {
+btnClaim.addEventListener('click', async (e) => {
+  burstConfetti(e.clientX||innerWidth/2, e.clientY||innerHeight/2);
   const message =
     `🎉 NEW YEAR WISH FROM WEBSITE\n` +
     `time: ${new Date().toISOString()}\n` +

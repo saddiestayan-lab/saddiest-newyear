@@ -56,6 +56,14 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
 #webgl-canvas-container { display: block !important; }
 </style>
 
+
+<meta property="og:title" content="SADDIEST ERA — Happy New Year 2027">
+<meta property="og:description" content="Open for a special New Year wish from SADDIEST ERA ✨">
+<meta property="og:image" content="https://saddiestayan-lab.github.io/saddiest-newyear/og-image.png">
+<meta property="og:url" content="https://saddiestayan-lab.github.io/saddiest-newyear/SNOWMAN/index.html">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04060f">
+
 </head>
 <body>
 
@@ -364,6 +372,13 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
   });
   obs.observe(pr, { attributes: true, attributeFilter: ['class'] });
 })();
+</script>
+
+<script type="module" src="js/admin.js"></script>
+
+<script>
+window.addEventListener('error', function(e){ console.error('[saddiest]', e.message); });
+window.addEventListener('unhandledrejection', function(e){ console.error('[saddiest]', e.reason); });
 </script>
 
 </body>
