@@ -420,13 +420,7 @@ window.addEventListener('unhandledrejection', function(e){ console.error('[saddi
 </script>
 
 
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
-  });
-}
-</script>
+
 
 
 <script id="saddiest-home-fix">
@@ -450,6 +444,35 @@ document.addEventListener('DOMContentLoaded', function(){
   document.documentElement.style.height = 'auto';
   document.body.style.height = 'auto';
 });
+</script>
+
+
+<script id="saddiest-sw-update">
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+      // force check for update
+      reg.update().catch(()=>{});
+      // if new SW takes over, reload once
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        location.reload();
+      });
+    } catch (e) {}
+  });
+  // hard-reload bypass helper: window.saddiestReload()
+  window.saddiestReload = async () => {
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+      caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k))));
+      setTimeout(() => location.reload(true), 400);
+    } catch(e) { location.reload(); }
+  };
+}
 </script>
 
 </body>
