@@ -280,20 +280,33 @@ body:not(.saddiest-admin) #controls-panel { display:none !important; }
 
 
 
+
+
+
+
+
+
+
+
+
 <script id="saddiest-gate-js">
 (function(){
-  var isAdmin = new URLSearchParams(location.search).has('admin');
-  if (isAdmin) document.body.classList.add('saddiest-admin');
-
-  // bgm: existing audio autoplay + loop
+  var ADMIN_PASS = 'saddiest_era_secret_2027';
+  function isAdmin(){ return localStorage.getItem('saddiest_admin') === '1'; }
+  window.enableAdmin = function(pass){
+    if (pass === ADMIN_PASS) {
+      localStorage.setItem('saddiest_admin', '1');
+      location.reload();
+    } else { console.error('WRONG PASSWORD'); }
+  };
+  window.disableAdmin = function(){
+    localStorage.removeItem('saddiest_admin');
+    location.reload();
+  };
+  if (isAdmin()) document.body.classList.add('saddiest-admin');
   function startBgm(){
-    var audio = document.querySelector('audio');
-    if (audio) {
-      audio.loop = true;
-      audio.volume = 0.6;
-      audio.play().catch(function(){});
-      return true;
-    }
+    var a = document.querySelector('audio');
+    if (a) { a.loop = true; a.volume = 0.6; a.play().catch(function(){}); return true; }
     if (window.audio && typeof window.audio.play === 'function') {
       try { window.audio.loop = true; window.audio.volume = 0.6; window.audio.play(); } catch(e){}
     }
@@ -304,9 +317,6 @@ body:not(.saddiest-admin) #controls-panel { display:none !important; }
   setTimeout(startBgm, 900);
 })();
 </script>
-
-
-
 
 </body>
 </html>
