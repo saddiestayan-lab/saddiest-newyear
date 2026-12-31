@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#030816" />
+  <meta name="description" content="A breathtaking, fully interactive 3D winter night experience inspired by 'Snowman' by Sia. Complete with customizable moon, realistic snowfall, interactive snow terrain, 3D snowman, northern lights, and synchronized lyrics." />
+  
+  <title>Snowman — Sia · Interactive 3D Winter Night</title>
+
+  <!-- Snowflake SVG Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>" />
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+  <link rel="stylesheet" href="css/wishes.css">
+
+
+
+
+
+
+
+<style id="saddiest-ui-gate">
+/* ═══ non-admin: hide ALL original UI ═══ */
+body:not(.saddiest-admin) aside,
+body:not(.saddiest-admin) aside.panel,
+body:not(.saddiest-admin) .panel,
+body:not(.saddiest-admin) .settings-panel,
+body:not(.saddiest-admin) .winter-controls,
+body:not(.saddiest-admin) #lyrics-container,
+body:not(.saddiest-admin) #lyric-active,
+body:not(.saddiest-admin) #lyric-active-text,
+body:not(.saddiest-admin) #lyric-next,
+body:not(.saddiest-admin) #lyric-prev,
+body:not(.saddiest-admin) #intro-overlay,
+body:not(.saddiest-admin) #btn-enter-winter,
+body:not(.saddiest-admin) .music-bar,
+body:not(.saddiest-admin) .audio-bar,
+body:not(.saddiest-admin) .player-bar,
+body:not(.saddiest-admin) .bottom-bar { display: none !important; }
+
+/* every button not ours gets hidden */
+body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-close-wishes):not(#btn-claim-final):not(#btn-unlock):not(#btn-note):not(#btn-princess-close):not([data-wish-next]) {
+  display: none !important;
+}
+
+/* humare HUD buttons + overlays always visible */
+#hud-top-right, #hud-top-center { display: flex !important; }
+#webgl-canvas-container { display: block !important; }
+</style>
+
+
+<meta property="og:title" content="SADDIEST ERA — Happy New Year 2027">
+<meta property="og:description" content="Open for a special New Year wish from SADDIEST ERA ✨">
+<meta property="og:image" content="https://saddiestayan-lab.github.io/saddiest-newyear/og-image.png">
+<meta property="og:url" content="https://saddiestayan-lab.github.io/saddiest-newyear/SNOWMAN/index.html">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04060f">
+
+<link rel="manifest" href="manifest.json">
+<script defer data-domain="saddiestayan-lab.github.io" src="https://plausible.io/js/script.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://plausible.io https://accounts.google.com; img-src 'self' data: https:; media-src 'self' data:; connect-src 'self' https://saddiest-wish.rihaankhan1024.workers.dev https://plausible.io">
+
+<style>
+  html, body { overflow-y: auto !important; overflow-x: hidden !important; }
+</style>
+  <link rel="stylesheet" href="css/aesthetic.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "SADDIEST ERA — New Year 2027",
+  "startDate": "2027-01-01T00:00:00+05:30",
+  "endDate": "2027-01-02T00:00:00+05:30",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+  "location": {
+    "@type": "VirtualLocation",
+    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
+  },
+  "image": ["https://saddiestayan-lab.github.io/saddiest-newyear/og-image.png"],
+  "description": "A special New Year 2027 experience with 3D snowman, wishes journey, and a secret princess section.",
+  "organizer": {
+    "@type": "Organization",
+    "name": "SADDIEST ERA",
+    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
+  }
+}
+</script>
+<link rel="stylesheet" href="css/mobile-fix.css">
+<link rel="stylesheet" href="css/emergency-fix.css">
+<link rel="stylesheet" href="css/touch-fix.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- ═══ HOME / LANDING SECTION (scrollable hero) ═══ -->
+
+
+
+
+
+  <!-- Full-Screen 3D WebGL Canvas Container -->
+  <div id="webgl-canvas-container" aria-label="3D Winter Night Canvas"></div>
+
+  <!-- Synchronized Atmospheric Lyrics Overlay -->
+  <div id="lyrics-container" class="lyrics-overlay" aria-live="polite">
+    <div class="lyrics-card">
+      <div class="lyric-line lyric-prev" id="lyric-prev"></div>
+      <div class="lyric-line lyric-active" id="lyric-active">
+        <span class="lyric-text" id="lyric-active-text">Winter Night · Snowman by Sia</span>
+      </div>
+      <div class="lyric-line lyric-next" id="lyric-next"></div>
+    </div>
+  </div>
+
+  <!-- Initial "Enter the Winter" Intro Screen (Satisfies browser audio autoplay policies) -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Welcome to Snowman Winter Experience">
+    <div class="intro-backdrop-stars"></div>
+    
+    <!-- <div class="intro-card">
+      <div class="intro-badge">
+        <span class="snowflake-spin">❄</span>
+        <span>Immersive 3D Experience</span>
+      </div> -->
+
+      <h1 class="intro-title">Snowman</h1>
+      <div class="intro-subtitle">A Winter Symphony · Sia</div>
+
+      <p class="intro-desc">Step into a quiet winter night, shape the world, and add your own music and timestamped lyrics.</p>
+
+      <button class="btn-enter-winter" id="btn-enter-winter" autofocus>
+        <span>Enter the Winter</span>
+        <span aria-hidden="true">❄️</span>
+      </button>
+
+      <div class="intro-hint">
+        Click or press Space / Enter </br>· Sorry for misalignment of lyrices or wrong lyrics
+      </div>
+    </div>
+  </div>
+
+  <!-- Third-party CDN Dependencies -->
+  <!-- 1. Three.js r128 Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- 2. Three.js OrbitControls -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- 3. GSAP 3.12 for Cinematic Camera & UI Interpolations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Modular Application Scripts -->
+  <!-- 1. Centralized Reactive State & Presets -->
+  <script src="js/config.js"></script>
+  <!-- 2. Web Audio API Engine & Procedural Snowman Synthesizer -->
+  <script src="js/audio.js"></script>
+  <!-- 3. Real-Time Synchronized Lyrics Engine -->
+  <script src="js/lyrics.js"></script>
+  <!-- 4. 3D Procedural Moon & Volumetric Glow System -->
+  <script src="js/moon.js"></script>
+  <!-- 5. GPU Particle Snowfall & Wind Simulation -->
+  <script src="js/snow.js"></script>
+  <!-- 6. Procedural 3D Snowman Character -->
+  <script src="js/snowman.js"></script>
+  <!-- 7. Dynamic Displacement Snow Terrain -->
+  <script src="js/ground.js"></script>
+  <!-- 8. Environment (Aurora Borealis, Cabin, Pines, Stars) -->
+  <script src="js/environment.js"></script>
+  <!-- 9. Three.js Scene, Camera, Filmic Renderer & Shadows -->
+  <script src="js/scene.js"></script>
+  <!-- 10. Glassmorphic Settings UI, HUD & Music Player -->
+  <script src="js/ui.js"></script>
+  <!-- 11. Application Bootstrap & Intro Transition -->
+  <script src="js/main.js"></script>
+
+<!-- HUD -->
+<div id="hud-top-right">
+  <button id="btn-wishes" aria-label="Open Wishes by Saddiest" class="glass-btn">WISHES BY SADDIEST</button>
+</div>
+<div id="hud-top-center">
+  <button id="btn-princess" aria-label="Open Princess section" class="glass-btn gold">SPECIAL SECTION FOR MY PRINCESS</button>
+</div>
+
+<!-- FLOW A -->
+<div id="wish-root" class="overlay-root hidden">
+  <section class="wish-layer" id="wish-l1">
+    <div class="wish-card glass">
+      <h1 class="layer-title">HAPPY NEW YEAR, QT</h1>
+      <p class="layer-sub">HOPE YOU ENJOY YOURSELF</p>
+      <div class="tulip-wrap">
+        <svg viewBox="0 0 200 340" class="tulip">
+          <defs>
+            <radialGradient id="petal" cx="50%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#ffd1e8"/><stop offset="55%" stop-color="#ff7ab8"/><stop offset="100%" stop-color="#c92c74"/>
+            </radialGradient>
+            <linearGradient id="stem" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#7cb342"/><stop offset="100%" stop-color="#33691e"/>
+            </linearGradient>
+          </defs>
+          <path d="M100 320 C 98 250 102 200 100 130" stroke="url(#stem)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M100 250 C 60 240 40 210 38 175 C 60 190 85 215 100 250 Z" fill="#558b2f"/>
+          <path d="M100 230 C 140 220 162 195 165 165 C 140 180 118 200 100 230 Z" fill="#689f38"/>
+          <path d="M100 40 C 55 55 45 115 62 145 C 78 160 92 150 100 140 Z" fill="url(#petal)" opacity="0.85"/>
+          <path d="M100 40 C 145 55 155 115 138 145 C 122 160 108 150 100 140 Z" fill="url(#petal)" opacity="0.85"/>
+          <path d="M100 45 C 78 60 72 105 85 140 C 92 145 100 140 100 135 C 100 140 108 145 115 140 C 128 105 122 60 100 45 Z" fill="url(#petal)"/>
+          <ellipse cx="100" cy="128" rx="6" ry="4" fill="#5d1a3d"/>
+        </svg>
+      </div>
+      <button class="big-btn" role="button" data-wish-next="wish-l2">SADDIEST ERA SPECIAL MEMBERS SUBSCRIPTION</button>
+    </div>
+  </section>
+
+  <section class="wish-layer hidden" id="wish-l2">
+    <div class="wish-card glass wide">
+      <h2 class="layer-title">HAPPY NEW YEAR, CUTIE</h2>
+      <div class="layer-body">
+        <p>HOPE YOU FULFILLED YOUR DREAMS IN THIS YEAR .</p>
+        <p>GOD GAVE YOU JOY, HAPPINESS , AND EVERY THING WHAT YOU WANT .</p>
+        <p>AND THANK YOU FOR JOINING "SADDIEST ERA"</p>
+        <p>FOR ME EVERY MEMBER IS IMPORTANT OF THAT NETWORK, EMPIRE, CHANNEL, GROUP.</p>
+        <p>WISH YOU VERY VERY HAPPY NEW YEAR.</p>
+      </div>
+      <button class="big-btn" role="button" data-wish-next="wish-l3">ENTER THE PARTY</button>
+    </div>
+  </section>
+
+  <section class="wish-layer hidden" id="wish-l3">
+    <canvas id="party-canvas"></canvas>
+    <div class="party-hint">tap &amp; drag to look around</div>
+    <button class="big-btn party-btn" data-wish-next="wish-l4">CLAIM YOUR GIFT</button>
+  </section>
+
+  <section class="wish-layer hidden" id="wish-l4">
+    <div class="envelope-stage">
+      <div class="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body"></div>
+        <div class="envelope-sheet">
+          <h3>HAPPY NEW YEAR, LORD NICK</h3>
+          <p>THIS YEARS BRING HAPPINESS LOVE AND JOY IN YOUR LIFE .</p>
+          <p>AND GOD GAVE YOU STRENGTH AND BEAUTY MORE ..</p>
+          <p>GOD DO COMPLETE YOUR ALL WISHES</p>
+          <p>I'M A SUBSCRIBER OF YOUR CHANNEL</p>
+        </div>
+      </div>
+    </div>
+    <button class="big-btn" role="button" id="btn-claim-final" aria-label="Send wish and claim file" aria-label="Send wishes to owner and claim file">SEND WISHES TO OWNER AND CLAIM YOUR NEW YEAR FILE</button>
+  
+<div style="margin-top:14px;">
+  <button class="big-btn gold" role="button" id="btn-share" style="background:linear-gradient(135deg,#4a90e2,#2c3e6f);border-color:#a8d4ff;font-size:12px;padding:12px 20px;">✦ SHARE THIS WISH</button>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var b = document.getElementById('btn-share');
+  if (b) b.addEventListener('click', function(){
+    if (window.saddiestShare) window.saddiestShare('SADDIEST');
+  });
+});
+</script>
+</section>
+
+  <section class="wish-layer hidden" id="wish-setup">
+    <div class="setup-card glass">
+      <div class="file-icon" aria-hidden="true">📄</div>
+      <h3>SETUP</h3>
+      <ol class="setup-steps">
+        <li>OPEN FILE IN TERMUX / PYDROID</li>
+        <li>RUN FILE</li>
+        <li>ENTER YOUR TELEGRAM USER ID</li>
+        <li>ENTER YOUR TELEGRAM BOT TOKEN</li>
+        <li>WAIT FOR HIT</li>
+      </ol>
+      <div class="tips">
+        <p>SPECIAL TIP : USE PYDROID / TERMUX ARM32BIT</p>
+        <p>: DONT USE VPN</p>
+        <p>: IF STUCK YOUR FILE CHANGE MOBILE DATA TO WIFI | WIFI TO MOBILE DATA</p>
+        <p>: USE RESIDENCIAL PROXIES FOR FAST HIT</p>
+      </div>
+      
+<div id="gift-file-info" style="margin: 14px auto; padding: 12px 18px; background: rgba(122, 184, 255, 0.08); border: 1px solid rgba(122, 184, 255, 0.3); border-radius: 10px; max-width: 380px; font-family: 'Space Mono', monospace; font-size: 11px; color: #7ab8ff;">
+  <div style="display: flex; justify-content: space-between; gap: 12px;">
+    <span>📄 newyear_gift.py</span>
+    <span style="opacity: 0.7">~31 KB</span>
+  </div>
+  <div style="margin-top: 4px; opacity: 0.7; font-size: 10px;">SHA256 verified · Safe download</div>
+</div>
+
+      <a id="download-link" class="big-btn gold" role="button" href="assets/gift.py" download="newyear_gift.py">DOWNLOAD NEW YEAR FILE</a>
+      <button class="ghost-btn" id="btn-close-wishes">CLOSE</button>
+    </div>
+  </section>
+</div>
+
+<!-- FLOW B -->
+<div id="princess-root" class="overlay-root hidden">
+  <section class="wish-layer" id="princess-lock">
+    <div class="lock-card glass">
+      <h2 class="layer-title">WHEN LORD NICK BORN ?</h2>
+      <div class="date-row">
+        <select id="d-birth" class="date-sel"></select>
+        <span>|</span>
+        <select id="m-birth" class="date-sel"></select>
+        <span>|</span>
+        <select id="y-birth" class="date-sel"></select>
+      </div>
+      <button class="big-btn" role="button" id="btn-unlock" aria-label="Unlock princess section">UNLOCK</button>
+      <p class="lock-error hidden" id="lock-error">WRONG DATE — TRY AGAIN</p>
+      <button class="ghost-btn" id="btn-princess-close">BACK</button>
+    </div>
+  </section>
+
+  <section class="wish-layer hidden" id="princess-hub">
+    <button class="big-btn gold note-btn" id="btn-note" aria-label="Open special note">SPECIAL NOTE</button>
+    <div class="quote-grid" id="quote-grid"></div>
+  </section>
+
+  <section class="wish-layer hidden" id="princess-note">
+    <div class="heart-stage" id="heart-stage">
+      <div class="big-heart" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <path d="M100 180 C 30 120 20 60 60 40 C 80 30 95 45 100 60 C 105 45 120 30 140 40 C 180 60 170 120 100 180 Z" fill="#ff2d6f" stroke="#ffd1e8" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="always-text hidden" id="always-text">
+      <span>I</span><span> </span><span>a</span><span>l</span><span>w</span><span>a</span><span>y</span><span>s</span><span> </span><span>l</span><span>o</span><span>v</span><span>e</span><span> </span><span>y</span><span>o</span><span>u</span>
+    </div>
+    <div class="love-card glass hidden" id="love-card">
+      <h2>HAPPY NEW YEAR, BABE</h2>
+      <p>I BORN IN 2009</p>
+      <p>BUT I REALLY FEEL MY LIFE WHEN I MEET YOU</p>
+      <p>THANK YOU FOR ENTER MY LIFE</p>
+      <p>MAKE MY LIFE BETTER JOYFULL AND LOVELY</p>
+      <p>I ALWAYS LOVE YOU , CARE YOU, MISS YOU , HUG YOU , KISS YOU , WITH SEX YOU , AND ALSO MARRIAGE WITH YOU</p>
+      <p class="final-line">LOVE YOU SO MUCH</p>
+    </div>
+  </section>
+</div>
+
+<script id="saddiest-gate-js">
+(function(){
+  var ADMIN_PASS = 'saddiest_era_secret_2027';
+  function isAdmin(){ return localStorage.getItem('saddiest_admin') === '1'; }
+  window.enableAdmin = function(pass){
+    if (pass === ADMIN_PASS) {
+      localStorage.setItem('saddiest_admin', '1');
+      location.reload();
+    } else { console.error('WRONG PASSWORD'); }
+  };
+  window.disableAdmin = function(){
+    localStorage.removeItem('saddiest_admin');
+    location.reload();
+  };
+  if (isAdmin()) document.body.classList.add('saddiest-admin');
+  function startBgm(){
+    var a = document.querySelector('audio');
+    if (a) { a.loop = true; a.volume = 0.6; a.play().catch(function(){}); return true; }
+    if (window.audio && typeof window.audio.play === 'function') {
+      try { window.audio.loop = true; window.audio.volume = 0.6; window.audio.play(); } catch(e){}
+    }
+    return false;
+  }
+  document.addEventListener('click', startBgm, { once: true });
+  document.addEventListener('touchstart', startBgm, { once: true });
+  setTimeout(startBgm, 900);
+})();
+</script>
+
+
+<!-- ═══ LOADING SCREEN ═══ -->
+<div id="saddiest-loader">
+  <div class="loader-snow">❄</div>
+  <div class="loader-text">SADDIEST ERA</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- ═══ CHAT BUBBLES (decorative, princess bg) ═══ -->
+<div id="saddiest-chat" style="position:fixed;inset:0;z-index:2050;pointer-events:none;display:none;">
+  <div class="chat-bubble left" style="top:14%;left:6%;animation-delay:0s;">i miss you 🥺</div>
+  <div class="chat-bubble right" style="top:24%;right:7%;animation-delay:1.2s;">same babe ❤️</div>
+  <div class="chat-bubble left" style="top:52%;left:4%;animation-delay:2.4s;">you're my fav person</div>
+  <div class="chat-bubble right" style="top:64%;right:9%;animation-delay:3.1s;">forever & always 💍</div>
+  <div class="chat-bubble left" style="top:80%;left:8%;animation-delay:4.2s;">good night love 🌙</div>
+</div>
+
+<script id="saddiest-loader-js">
+(function(){
+  var loader = document.getElementById('saddiest-loader');
+  function hideLoader(){
+    if (loader && !loader.classList.contains('done')) {
+      loader.classList.add('done');
+      setTimeout(function(){ if (loader && loader.parentNode) loader.parentNode.removeChild(loader); }, 900);
+    }
+  }
+  window.addEventListener('load', function(){ setTimeout(hideLoader, 600); });
+  setTimeout(hideLoader, 4500); // safety
+})();
+</script>
+
+
+<script id="saddiest-chat-js">
+(function(){
+  var chat = document.getElementById('saddiest-chat');
+  if (!chat) return;
+  // use MutationObserver to track princess-root visibility
+  var pr = document.getElementById('princess-root');
+  if (!pr) return;
+  var obs = new MutationObserver(function(){
+    chat.style.display = pr.classList.contains('hidden') ? 'none' : 'block';
+  });
+  obs.observe(pr, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+
+<script type="module" src="js/admin.js"></script>
+
+<script>
+window.addEventListener('error', function(e){ console.error('[saddiest]', e.message); });
+window.addEventListener('unhandledrejection', function(e){ console.error('[saddiest]', e.reason); });
+</script>
+
+
+
+
+
+<script id="saddiest-home-fix">
+document.addEventListener('DOMContentLoaded', function(){
+  // make sure buttons work — direct event binding
+  var bW = document.querySelector('#saddiest-home .home-btn.primary');
+  var bP = document.querySelector('#saddiest-home .home-btn.gold');
+  if (bW) bW.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var btn = document.getElementById('btn-wishes');
+    if (btn) btn.click();
+  });
+  if (bP) bP.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var btn = document.getElementById('btn-princess');
+    if (btn) btn.click();
+  });
+  // scroll allowed
+  document.documentElement.style.overflowY = 'auto';
+  document.body.style.overflowY = 'auto';
+  document.documentElement.style.height = 'auto';
+  document.body.style.height = 'auto';
+});
+</script>
+
+
+<script id="saddiest-sw-update">
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+      // force check for update
+      reg.update().catch(()=>{});
+      // if new SW takes over, reload once
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        location.reload();
+      });
+    } catch (e) {}
+  });
+  // hard-reload bypass helper: window.saddiestReload()
+  window.saddiestReload = async () => {
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+      caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k))));
+      setTimeout(() => location.reload(true), 400);
+    } catch(e) { location.reload(); }
+  };
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<script id="saddiest-canvas-fix">
+(function(){
+  function fixCanvas(){
+    var cv = document.querySelector('canvas');
+    if (!cv) return;
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    cv.width = w;
+    cv.height = h;
+    cv.style.width = w + 'px';
+    cv.style.height = h + 'px';
+    cv.style.display = 'block';
+    cv.style.position = 'fixed';
+    cv.style.top = '0';
+    cv.style.left = '0';
+    cv.style.zIndex = '0';
+  }
+  // run immediately + on load + on resize
+  fixCanvas();
+  window.addEventListener('load', fixCanvas);
+  window.addEventListener('resize', fixCanvas);
+  setTimeout(fixCanvas, 500);
+  setTimeout(fixCanvas, 1500);
+  setTimeout(fixCanvas, 3000);
+})();
+</script>
+
+
+<!-- ═══ BG PARTICLES ═══ -->
+<div id="saddiest-bg-particles"></div>
+
+<!-- ═══ CUSTOM CURSOR ═══ -->
+<div id="saddiest-cursor">❄</div>
+
+<!-- ═══ HERO SECTION ═══ -->
+<section id="saddiest-home">
+  <div class="home-hero tilt-card" data-tilt>
+    <h1 class="home-title" id="hero-title">SADDIEST ERA</h1>
+    <p class="home-sub">New Year 2027 · 800+ Subscribers</p>
+
+    <div id="countdown">
+      <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-label">Days</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">Hours</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">Mins</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">Secs</span></div>
+    </div>
+
+    <p class="home-desc">
+      Step into a winter night ✦ snowfall dancing on Sia's melody ✦<br>
+      A special wish is waiting for you.
+    </p>
+    <div class="home-cta">
+      <a class="home-btn primary" href="wishes.html" style="text-decoration:none;display:inline-block;text-align:center">🎁 OPEN WISHES</a>
+      <a class="home-btn gold" href="princess.html" style="text-decoration:none;display:inline-block;text-align:center">👑 PRINCESS SECTION</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ═══ FEATURES SECTION ═══ -->
+<section id="saddiest-features">
+  <h2 class="section-title">ONE NIGHT · THREE WORLDS</h2>
+  <p class="section-sub">Everything inside this experience</p>
+  <div class="features-grid">
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">❄️</span>
+      <h3 class="feature-title">3D Winter World</h3>
+      <p class="feature-desc">Snowman, aurora, snowfall, and Sia's melody — rendered live in your browser.</p>
+    </div>
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">🎁</span>
+      <h3 class="feature-title">Wishes Journey</h3>
+      <p class="feature-desc">Four layers of warmth — tulip, cutie card, 3D party, envelope, and gift.</p>
+    </div>
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">👑</span>
+      <h3 class="feature-title">Princess Section</h3>
+      <p class="feature-desc">A locked vault of love. Only she can open it — with a secret date.</p>
+    </div>
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">🎵</span>
+      <h3 class="feature-title">Live Audio</h3>
+      <p class="feature-desc">Snowman by Sia playing in the background, looped, forever.</p>
+    </div>
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">✨</span>
+      <h3 class="feature-title">Audio-Reactive</h3>
+      <p class="feature-desc">Snowfall dances to the beat. Aurora pulses with the melody.</p>
+    </div>
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">💌</span>
+      <h3 class="feature-title">Secret Love Note</h3>
+      <p class="feature-desc">A heart that breaks into letters. A note that never fades.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS SECTION ═══ -->
+<section id="saddiest-stats">
+  <div class="stat-card"><span class="stat-num" data-count="800">0</span><span class="stat-label">Subscribers</span></div>
+  <div class="stat-card"><span class="stat-num" data-count="2027">0</span><span class="stat-label">Year</span></div>
+  <div class="stat-card"><span class="stat-num" data-count="3">0</span><span class="stat-label">Worlds</span></div>
+  <div class="stat-card"><span class="stat-num" data-count="100">0</span><span class="stat-label">Percent Love</span></div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="saddiest-footer">
+  <div class="footer-brand">SADDIEST ERA</div>
+  <div class="footer-links">
+    <a href="https://t.me/saddiest_era" target="_blank">Telegram</a>
+    <a href="#" onclick="if(window.saddiestShare) window.saddiestShare('SADDIEST'); return false;">Share</a>
+    <a href="https://github.com/saddiestayan-lab" target="_blank">GitHub</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+  <button class="share-btn" onclick="if(window.saddiestShare) window.saddiestShare('SADDIEST');">
+    ✦ Share this wish
+  </button>
+  <div class="footer-credit">Made with love · SADDIEST ERA · 2027 · <span style="opacity:0.5">v2.1</span></p>
+</footer>
+
+<script id="saddiest-aesthetic-js">
+(function(){
+  // ─── COUNTDOWN to Jan 1 2027 ───
+  var target = new Date('2027-01-01T00:00:00').getTime();
+  // rollover: if past 2027, target 2028
+  if (Date.now() > target) {
+    target = new Date('2028-01-01T00:00:00').getTime();
+    // show banner once per session
+    if (!sessionStorage.getItem('ny2027_banner')) {
+      sessionStorage.setItem('ny2027_banner', '1');
+      setTimeout(function(){
+        var b = document.createElement('div');
+        b.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:99999;font-family:Orbitron,sans-serif;font-size:clamp(28px,7vw,60px);font-weight:900;color:#fff;text-shadow:0 0 40px #ff2d6f,0 0 80px #ffc857;letter-spacing:5px;text-align:center;animation:banner-pop 3s ease both;pointer-events:none';
+        b.textContent = 'HAPPY NEW YEAR 2027';
+        document.body.appendChild(b);
+        setTimeout(function(){ b.remove(); }, 3500);
+      }, 1500);
+    }
+  }
+  function tick(){
+    var now = Date.now();
+    var d = target - now;
+    if (d < 0) d = 0;
+    var days = Math.floor(d / 86400000);
+    var hours = Math.floor((d % 86400000) / 3600000);
+    var mins = Math.floor((d % 3600000) / 60000);
+    var secs = Math.floor((d % 60000) / 1000);
+    var pad = n => String(n).padStart(2, '0');
+    var e;
+    if ((e = document.getElementById('cd-days')))  e.textContent = pad(days);
+    if ((e = document.getElementById('cd-hours'))) e.textContent = pad(hours);
+    if ((e = document.getElementById('cd-mins')))  e.textContent = pad(mins);
+    if ((e = document.getElementById('cd-secs')))  e.textContent = pad(secs);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ─── BG PARTICLES ───
+  var bp = document.getElementById('saddiest-bg-particles');
+  if (bp) {
+    for (var i = 0; i < 40; i++) {
+      var p = document.createElement('div');
+      p.className = 'bg-particle';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.setProperty('--drift', ((Math.random() - 0.5) * 100) + 'px');
+      p.style.animationDuration = (10 + Math.random() * 15) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.opacity = 0.3 + Math.random() * 0.5;
+      p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+      bp.appendChild(p);
+    }
+  }
+
+  // ─── CUSTOM CURSOR ───
+  var cur = document.getElementById('saddiest-cursor');
+  if (cur && window.matchMedia('(hover: hover)').matches) {
+    var mouseX = 0, mouseY = 0;
+    document.addEventListener('mousemove', function(e){
+      mouseX = e.clientX; mouseY = e.clientY;
+      cur.style.left = mouseX + 'px';
+      cur.style.top = mouseY + 'px';
+      // trail particle
+      if (Math.random() < 0.3) {
+        var t = document.createElement('div');
+        t.className = 'cursor-trail';
+        t.style.left = mouseX + 'px';
+        t.style.top = mouseY + 'px';
+        document.body.appendChild(t);
+        setTimeout(function(){ t.remove(); }, 800);
+      }
+    });
+  }
+
+  // ─── TILT CARDS ───
+  document.querySelectorAll('[data-tilt]').forEach(function(el){
+    el.addEventListener('mousemove', function(e){
+      var r = el.getBoundingClientRect();
+      var x = e.clientX - r.left - r.width / 2;
+      var y = e.clientY - r.top - r.height / 2;
+      el.style.transform = 'perspective(800px) rotateY(' + (x / r.width * 14) + 'deg) rotateX(' + (-y / r.height * 14) + 'deg)';
+    });
+    el.addEventListener('mouseleave', function(){
+      el.style.transform = '';
+    });
+  });
+
+  // ─── SCROLL REVEAL ───
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.feature-card, .stat-card').forEach(function(el){ io.observe(el); });
+
+  // ─── ANIMATED NUMBERS ───
+  var statsIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        var el = entry.target;
+        var target = parseInt(el.dataset.count, 10);
+        var start = 0, duration = 2000, t0 = performance.now();
+        function step(t){
+          var p = Math.min((t - t0) / duration, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(start + (target - start) * eased).toLocaleString();
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = target.toLocaleString();
+        }
+        requestAnimationFrame(step);
+        statsIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num[data-count]').forEach(function(el){ statsIO.observe(el); });
+})();
+</script>
+
+<script src="js/admin-login.js"></script>
+<script src="js/music-gate.js"></script>
+
+<!-- ═══ FLOATING CTA BUTTONS (always visible) ═══ -->
+<div id="saddiest-floating-cta" style="
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(18, 22, 38, 0.7);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(200, 220, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 45, 111, 0.2);
+">
+  <button id="float-wishes" style="
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff2d6f, #b0155c);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px rgba(255, 45, 111, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  ">🎁 Wishes</button>
+  <button id="float-princess" style="
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffc857, #c98a1a);
+    color: #1b1200;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px rgba(255, 200, 87, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  ">👑 Princess</button>
+</div>
+
+<script>
+(function(){
+  var fw = document.getElementById('float-wishes');
+  var fp = document.getElementById('float-princess');
+  if (fw) fw.addEventListener('click', function(){
+    location.href = 'wishes.html';
+  });
+  if (fp) fp.addEventListener('click', function(){
+    location.href = 'princess.html';
+  });
+  // hover animation
+  [fw, fp].forEach(function(btn){
+    if (!btn) return;
+    btn.addEventListener('mouseenter', function(){
+      btn.style.transform = 'translateY(-2px) scale(1.03)';
+    });
+    btn.addEventListener('mouseleave', function(){
+      btn.style.transform = '';
+    });
+  });
+})();
+</script>
+
+<script src="js/scene-fix.js"></script>
+
+<script src="js/sound.js"></script>
+<script src="js/snowman-react.js"></script>
+<script src="js/countdown-fireworks.js"></script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var t = document.getElementById('hero-title');
+  if (!t) return;
+  var txt = t.textContent;
+  t.innerHTML = '';
+  txt.split('').forEach(function(ch, i){
+    var s = document.createElement('span');
+    s.className = 'h-letter';
+    s.textContent = ch === ' ' ? '\u00A0' : ch;
+    s.style.animationDelay = (i * 0.06) + 's';
+    t.appendChild(s);
+  });
+});
+</script>
+
+
+<!-- ═══ WISH WALL ═══ -->
+<div id="saddiest-wish-wall"></div>
+
+<!-- ═══ UPDATE BADGE ═══ -->
+<div id="saddiest-update-badge" onclick="this.remove();">✨ v2.0</div>
+
+<!-- ═══ TOAST HELPER ═══ -->
+<script>
+window.showToast = function(msg, type){
+  var t = document.createElement('div');
+  t.className = 'saddiest-toast';
+  t.textContent = msg;
+  if (type === 'success') t.style.borderColor = '#5ef2a3';
+  if (type === 'error') t.style.borderColor = '#ff5c7c';
+  document.body.appendChild(t);
+  setTimeout(function(){
+    t.style.opacity = '0';
+    t.style.transition = 'opacity 0.3s ease';
+    setTimeout(function(){ t.remove(); }, 300);
+  }, 2500);
+};
+</script>
+
+<script src="js/live-extras.js"></script>
+<script src="js/personalize.js"></script>
+<script src="js/error-boundary.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/eruda"></script><script>eruda.init();</script>
+<script src="js/force-nav.js"></script>
+</body>
+</html>
