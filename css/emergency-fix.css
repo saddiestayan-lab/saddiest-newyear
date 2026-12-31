@@ -1,0 +1,89 @@
+/* ═══ EMERGENCY FIX — scroll + click ═══ */
+
+/* 1. SCROLL — force enable */
+html, body {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+}
+
+/* 2. REMOVE cursor: none on mobile */
+@media (hover: none), (pointer: coarse) {
+  body { cursor: auto !important; }
+}
+
+/* 3. POINTER EVENTS — ensure ALL interactive elements work */
+a, button, .home-btn, .big-btn, .glass-btn, select, [role="button"] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: rgba(255, 45, 111, 0.35) !important;
+}
+
+/* 4. home section — don't block */
+#saddiest-home {
+  pointer-events: auto !important;
+  min-height: 100vh !important;
+  height: auto !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* 5. canvas + background — no blocking */
+#webgl-canvas-container,
+canvas,
+#shared-bg-container,
+.page-bg-glow,
+#saddiest-bg-particles,
+#saddiest-cursor {
+  pointer-events: none !important;
+}
+
+/* 6. home hero — let buttons click */
+.home-hero {
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 100 !important;
+}
+
+.home-cta {
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 200 !important;
+}
+
+.home-btn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  display: block !important;
+  width: 100% !important;
+  padding: 16px 24px !important;
+  z-index: 201 !important;
+  position: relative !important;
+}
+
+/* 7. overlays / floating — don't block */
+#saddiest-wish-wall {
+  pointer-events: auto !important;
+  z-index: 5000 !important;
+}
+
+#saddiest-update-badge {
+  pointer-events: auto !important;
+  z-index: 5000 !important;
+}
+
+/* 8. remove any transform/opacity that might block */
+body > * {
+  transform: none !important;
+}
+
+/* 9. FIX: scroll-snap disabled (sometimes blocks scroll on mobile) */
+html {
+  scroll-snap-type: none !important;
+  scroll-behavior: smooth !important;
+}
