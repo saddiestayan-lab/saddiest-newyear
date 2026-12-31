@@ -1,0 +1,27 @@
+/* ═══ MOBILE STABILITY OVERRIDES ═══ */
+.home-title {
+  color: #ffd1e8 !important;
+  -webkit-text-fill-color: #ffd1e8 !important;
+  background: none !important;
+  font-size: 42px !important;
+  font-weight: 900 !important;
+  letter-spacing: 4px !important;
+  text-shadow: 0 0 30px #ff2d6f !important;
+}
+.home-btn {
+  display: inline-block !important;
+  padding: 16px 24px !important;
+  background: #ff2d6f !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 9999 !important;
+  position: relative !important;
+  touch-action: manipulation !important;
+}
+.home-btn.gold {
+  background: #ffc857 !important;
+  color: #1b1200 !important;
+}
+.skip-link { display: none !important; }
