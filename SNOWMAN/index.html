@@ -525,5 +525,33 @@ setTimeout(function(){
 })();
 </script>
 
+
+<script id="saddiest-canvas-fix">
+(function(){
+  function fixCanvas(){
+    var cv = document.querySelector('canvas');
+    if (!cv) return;
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    cv.width = w;
+    cv.height = h;
+    cv.style.width = w + 'px';
+    cv.style.height = h + 'px';
+    cv.style.display = 'block';
+    cv.style.position = 'fixed';
+    cv.style.top = '0';
+    cv.style.left = '0';
+    cv.style.zIndex = '0';
+  }
+  // run immediately + on load + on resize
+  fixCanvas();
+  window.addEventListener('load', fixCanvas);
+  window.addEventListener('resize', fixCanvas);
+  setTimeout(fixCanvas, 500);
+  setTimeout(fixCanvas, 1500);
+  setTimeout(fixCanvas, 3000);
+})();
+</script>
+
 </body>
 </html>

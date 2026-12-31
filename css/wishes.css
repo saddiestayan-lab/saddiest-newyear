@@ -632,3 +632,22 @@ canvas, #webgl-canvas-container canvas {
   visibility: visible !important;
   opacity: 1 !important;
 }
+
+/* ═══ FIX: canvas fullscreen ═══ */
+canvas, #webgl-canvas-container canvas {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  display: block !important;
+}
+#webgl-canvas-container {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  display: block !important;
+}
