@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /SNOWMAN/princess*.html
+Disallow: /SNOWMAN/wishes-setup.html
+
+Sitemap: https://saddiestayan-lab.github.io/saddiest-newyear/SNOWMAN/sitemap.xml

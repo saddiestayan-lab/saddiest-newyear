@@ -18,8 +18,45 @@
   .back-link { position: fixed; top: 18px; left: 18px; z-index: 5000; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: rgba(18,22,38,0.7); border: 1px solid rgba(200,220,255,0.3); border-radius: 12px; color: #f4f7ff; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 2px; text-decoration: none; backdrop-filter: blur(14px); }
   .back-link:hover { border-color: #ff8ab8; box-shadow: 0 4px 18px rgba(255,138,184,0.4); }
 </style>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "SADDIEST ERA — New Year 2027",
+  "startDate": "2027-01-01T00:00:00+05:30",
+  "endDate": "2027-01-02T00:00:00+05:30",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+  "location": {
+    "@type": "VirtualLocation",
+    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
+  },
+  "image": ["https://saddiestayan-lab.github.io/saddiest-newyear/og-image.png"],
+  "description": "A special New Year 2027 experience with 3D snowman, wishes journey, and a secret princess section.",
+  "organizer": {
+    "@type": "Organization",
+    "name": "SADDIEST ERA",
+    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
+  }
+}
+</script>
+<meta name="description" content="A secret section for the princess">
+<link rel="canonical" href="https://saddiestayan-lab.github.io/saddiest-newyear/SNOWMAN/princess.html">
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to content</a>
 <a href="index.html" class="back-link">← BACK</a>
 <div id="shared-bg-container"></div>
 
@@ -35,7 +72,7 @@
         <span>|</span>
         <select id="y-birth" class="date-sel"></select>
       </div>
-      <button class="big-btn" id="btn-unlock">UNLOCK</button>
+      <button class="big-btn" role="button" id="btn-unlock">UNLOCK</button>
       <p class="lock-error hidden" id="lock-error">WRONG DATE — TRY AGAIN</p>
     </div>
   </section>
@@ -57,7 +94,7 @@
       <span>I</span><span> </span><span>a</span><span>l</span><span>w</span><span>a</span><span>y</span><span>s</span><span> </span><span>l</span><span>o</span><span>v</span><span>e</span><span> </span><span>y</span><span>o</span><span>u</span>
     </div>
     <div class="love-card glass hidden" id="love-card">
-      <h2>HAPPY NEW YEAR BABE</h2>
+      <h2>HAPPY NEW YEAR, BABE</h2>
       <p>I BORN IN 2009</p>
       <p>BUT I REALLY FEEL MY LIFE WHEN I MEET YOU</p>
       <p>THANK YOU FOR ENTER MY LIFE</p>
@@ -74,5 +111,7 @@
 <script src="js/sound.js"></script>
 <script type="module" src="js/princess.js"></script>
 <script src="js/live-extras.js"></script>
+<script src="js/personalize.js"></script>
+<script src="js/error-boundary.js"></script>
 </body>
 </html>

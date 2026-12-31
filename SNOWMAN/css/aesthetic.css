@@ -974,3 +974,29 @@ body {
   .page-steps { padding: 8px 10px; gap: 5px; }
   .page-steps .dot { width: 6px; height: 6px; }
 }
+
+/* ═══ A11Y: focus states + skip link ═══ */
+*:focus-visible {
+  outline: 3px solid #ffc857 !important;
+  outline-offset: 3px !important;
+  border-radius: 6px !important;
+}
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 20px;
+  padding: 10px 20px;
+  background: #ff2d6f;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0 0 8px 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  z-index: 999999;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 0; }
+button, a, select { min-height: 44px; min-width: 44px; }
+@media (max-width: 640px) {
+  button, a, select { min-height: 44px; }
+}

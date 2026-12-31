@@ -72,8 +72,39 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
   html, body { overflow-y: auto !important; overflow-x: hidden !important; }
 </style>
   <link rel="stylesheet" href="css/aesthetic.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "SADDIEST ERA — New Year 2027",
+  "startDate": "2027-01-01T00:00:00+05:30",
+  "endDate": "2027-01-02T00:00:00+05:30",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+  "location": {
+    "@type": "VirtualLocation",
+    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
+  },
+  "image": ["https://saddiestayan-lab.github.io/saddiest-newyear/og-image.png"],
+  "description": "A special New Year 2027 experience with 3D snowman, wishes journey, and a secret princess section.",
+  "organizer": {
+    "@type": "Organization",
+    "name": "SADDIEST ERA",
+    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
+  }
+}
+</script>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to content</a>
 
 <!-- ═══ HOME / LANDING SECTION (scrollable hero) ═══ -->
 
@@ -165,8 +196,8 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
 <div id="wish-root" class="overlay-root hidden">
   <section class="wish-layer" id="wish-l1">
     <div class="wish-card glass">
-      <h1 class="layer-title">HAPPY NEW YEAR QT</h1>
-      <p class="layer-sub">HOPE YOU ENJOY THERE</p>
+      <h1 class="layer-title">HAPPY NEW YEAR, QT</h1>
+      <p class="layer-sub">HOPE YOU ENJOY YOURSELF</p>
       <div class="tulip-wrap">
         <svg viewBox="0 0 200 340" class="tulip">
           <defs>
@@ -186,21 +217,21 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
           <ellipse cx="100" cy="128" rx="6" ry="4" fill="#5d1a3d"/>
         </svg>
       </div>
-      <button class="big-btn" data-wish-next="wish-l2">SADDIEST ERA SPECIAL MEMBERS SUBSCRIPTION</button>
+      <button class="big-btn" role="button" data-wish-next="wish-l2">SADDIEST ERA SPECIAL MEMBERS SUBSCRIPTION</button>
     </div>
   </section>
 
   <section class="wish-layer hidden" id="wish-l2">
     <div class="wish-card glass wide">
-      <h2 class="layer-title">HAPPY NEW YEAR CUTIE</h2>
+      <h2 class="layer-title">HAPPY NEW YEAR, CUTIE</h2>
       <div class="layer-body">
         <p>HOPE YOU FULFILLED YOUR DREAMS IN THIS YEAR .</p>
-        <p>GOD GAVE YOU JOY, HAPPYNESS , AND EVERY THING WHAT YOU WANT .</p>
+        <p>GOD GAVE YOU JOY, HAPPINESS , AND EVERY THING WHAT YOU WANT .</p>
         <p>AND THANK YOU FOR JOINING "SADDIEST ERA"</p>
-        <p>FOR ME EVERY MEMEBER ÌS IMPORTANT OF THAT NETWORK, EMPIRE, CHANNEL, GROUP.</p>
+        <p>FOR ME EVERY MEMBER IS IMPORTANT OF THAT NETWORK, EMPIRE, CHANNEL, GROUP.</p>
         <p>WISH YOU VERY VERY HAPPY NEW YEAR.</p>
       </div>
-      <button class="big-btn" data-wish-next="wish-l3">ENTER THE PARTY</button>
+      <button class="big-btn" role="button" data-wish-next="wish-l3">ENTER THE PARTY</button>
     </div>
   </section>
 
@@ -216,7 +247,7 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
         <div class="envelope-flap"></div>
         <div class="envelope-body"></div>
         <div class="envelope-sheet">
-          <h3>HAPPY NEW YEAR LORD NICK</h3>
+          <h3>HAPPY NEW YEAR, LORD NICK</h3>
           <p>THIS YEARS BRING HAPPINESS LOVE AND JOY IN YOUR LIFE .</p>
           <p>AND GOD GAVE YOU STRENGTH AND BEAUTY MORE ..</p>
           <p>GOD DO COMPLETE YOUR ALL WISHES</p>
@@ -224,10 +255,10 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
         </div>
       </div>
     </div>
-    <button class="big-btn" id="btn-claim-final" aria-label="Send wish and claim file" aria-label="Send wishes to owner and claim file">SEND WISHES TO OWNER AND CLAIM YOUR NEW YEAR FILE</button>
+    <button class="big-btn" role="button" id="btn-claim-final" aria-label="Send wish and claim file" aria-label="Send wishes to owner and claim file">SEND WISHES TO OWNER AND CLAIM YOUR NEW YEAR FILE</button>
   
 <div style="margin-top:14px;">
-  <button class="big-btn gold" id="btn-share" style="background:linear-gradient(135deg,#4a90e2,#2c3e6f);border-color:#a8d4ff;font-size:12px;padding:12px 20px;">✦ SHARE THIS WISH</button>
+  <button class="big-btn gold" role="button" id="btn-share" style="background:linear-gradient(135deg,#4a90e2,#2c3e6f);border-color:#a8d4ff;font-size:12px;padding:12px 20px;">✦ SHARE THIS WISH</button>
 </div>
 <script>
 document.addEventListener('DOMContentLoaded', function(){
@@ -265,7 +296,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <div style="margin-top: 4px; opacity: 0.7; font-size: 10px;">SHA256 verified · Safe download</div>
 </div>
 
-      <a id="download-link" class="big-btn gold" href="assets/gift.py" download="newyear_gift.py">DOWNLOAD NEW YEAR FILE</a>
+      <a id="download-link" class="big-btn gold" role="button" href="assets/gift.py" download="newyear_gift.py">DOWNLOAD NEW YEAR FILE</a>
       <button class="ghost-btn" id="btn-close-wishes">CLOSE</button>
     </div>
   </section>
@@ -283,7 +314,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <span>|</span>
         <select id="y-birth" class="date-sel"></select>
       </div>
-      <button class="big-btn" id="btn-unlock" aria-label="Unlock princess section">UNLOCK</button>
+      <button class="big-btn" role="button" id="btn-unlock" aria-label="Unlock princess section">UNLOCK</button>
       <p class="lock-error hidden" id="lock-error">WRONG DATE — TRY AGAIN</p>
       <button class="ghost-btn" id="btn-princess-close">BACK</button>
     </div>
@@ -306,7 +337,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <span>I</span><span> </span><span>a</span><span>l</span><span>w</span><span>a</span><span>y</span><span>s</span><span> </span><span>l</span><span>o</span><span>v</span><span>e</span><span> </span><span>y</span><span>o</span><span>u</span>
     </div>
     <div class="love-card glass hidden" id="love-card">
-      <h2>HAPPY NEW YEAR BABE</h2>
+      <h2>HAPPY NEW YEAR, BABE</h2>
       <p>I BORN IN 2009</p>
       <p>BUT I REALLY FEEL MY LIFE WHEN I MEET YOU</p>
       <p>THANK YOU FOR ENTER MY LIFE</p>
@@ -828,5 +859,7 @@ window.showToast = function(msg, type){
 </script>
 
 <script src="js/live-extras.js"></script>
+<script src="js/personalize.js"></script>
+<script src="js/error-boundary.js"></script>
 </body>
 </html>
