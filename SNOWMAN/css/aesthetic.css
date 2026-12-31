@@ -28,7 +28,7 @@ body {
   font-family: 'Rajdhani', sans-serif !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
-  cursor: none !important;
+  cursor: auto !important;
 }
 @media (hover: none) {
   body { cursor: auto !important; }

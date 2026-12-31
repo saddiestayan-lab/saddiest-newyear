@@ -1,0 +1,63 @@
+/* ═══ MOBILE TOUCH FIX ═══ */
+
+/* Remove cursor: none entirely on mobile — breaks touch */
+@media (hover: none), (pointer: coarse) {
+  body { cursor: auto !important; }
+  #saddiest-cursor { display: none !important; }
+}
+
+/* Anchor / button touch — allow tap, remove selection */
+a, button, .home-btn, .big-btn {
+  -webkit-tap-highlight-color: rgba(255, 45, 111, 0.4) !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  touch-action: manipulation !important;
+  pointer-events: auto !important;
+}
+
+/* home button specific — force clickable area */
+.home-btn {
+  display: block !important;
+  width: 100% !important;
+  padding: 18px 24px !important;
+  position: relative !important;
+  z-index: 999 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  text-decoration: none !important;
+  background-clip: padding-box !important;
+  -webkit-backface-visibility: hidden !important;
+  backface-visibility: hidden !important;
+}
+
+/* ensure NO invisible overlay blocks */
+#saddiest-cursor,
+#saddiest-bg-particles,
+#saddiest-wish-wall,
+#saddiest-update-badge,
+#shared-bg-container,
+#webgl-canvas-container,
+canvas,
+.page-bg-glow,
+#saddiest-loader {
+  pointer-events: none !important;
+}
+
+/* but wish-wall and update-badge should be clickable themselves */
+#saddiest-wish-wall > *,
+#saddiest-update-badge {
+  pointer-events: auto !important;
+}
+
+/* remove any transform on links (can mess touch detection) */
+a, button {
+  transform: none !important;
+}
+a:hover, button:hover {
+  transform: none !important;
+}
+
+/* body scroll — force */
+html { overflow-y: auto !important; }
+body { overflow-y: auto !important; min-height: 100vh !important; }
