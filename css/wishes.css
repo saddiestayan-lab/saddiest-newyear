@@ -577,3 +577,32 @@ body { font-size: 16px; }
     font-size: 13px !important;
   }
 }
+
+/* ═══ FIX: canvas visible behind home ═══ */
+#webgl-canvas-container {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+#webgl-canvas-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+#saddiest-home {
+  position: relative !important;
+  z-index: 1 !important;
+  min-height: 100vh !important;
+  pointer-events: none !important;
+}
+#saddiest-home .home-hero {
+  pointer-events: auto !important;
+  margin-top: 8vh !important;
+}
