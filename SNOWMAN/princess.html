@@ -23,137 +23,44 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Event",
-  "name": "SADDIEST ERA — New Year 2027",
-  "startDate": "2027-01-01T00:00:00+05:30",
-  "endDate": "2027-01-02T00:00:00+05:30",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-  "location": {
-    "@type": "VirtualLocation",
-    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
-  },
-  "image": ["https://saddiestayan-lab.github.io/saddiest-newyear/og-image.png"],
-  "description": "A special New Year 2027 experience with 3D snowman, wishes journey, and a secret princess section.",
-  "organizer": {
-    "@type": "Organization",
-    "name": "SADDIEST ERA",
-    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock",
-    "url": "https://saddiestayan-lab.github.io/saddiest-newyear/"
-  }
-}
-</script>
-<meta name="description" content="A secret section for the princess">
-<link rel="canonical" href="https://saddiestayan-lab.github.io/saddiest-newyear/SNOWMAN/princess.html">
-<link rel="stylesheet" href="css/mobile-fix.css">
-<link rel="stylesheet" href="css/emergency-fix.css">
-<link rel="stylesheet" href="css/touch-fix.css">
-</head>
-<body>
-<a href="#main-content" class="skip-link">Skip to content</a>
-<a href="index.html" class="back-link">← BACK</a>
-<div id="shared-bg-container"></div>
-
-<div id="princess-root" class="overlay-root">
-
-  <section class="wish-layer" id="princess-lock">
-    <div class="lock-card glass">
-      <h2 class="layer-title">WHEN LORD NICK BORN ?</h2>
-      <div class="date-row">
-        <select id="d-birth" class="date-sel"></select>
-        <span>|</span>
-        <select id="m-birth" class="date-sel"></select>
-        <span>|</span>
-        <select id="y-birth" class="date-sel"></select>
-      </div>
-      <button class="big-btn" role="button" id="btn-unlock">UNLOCK</button>
-      <p class="lock-error hidden" id="lock-error">WRONG DATE — TRY AGAIN</p>
-    </div>
-  </section>
-
-  <section class="wish-layer hidden" id="princess-hub">
-    <button class="big-btn gold note-btn" id="btn-note">SPECIAL NOTE</button>
-    <div class="quote-grid" id="quote-grid"></div>
-  </section>
-
-  <section class="wish-layer hidden" id="princess-note">
-    <div class="heart-stage" id="heart-stage">
-      <div class="big-heart" aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <path d="M100 180 C 30 120 20 60 60 40 C 80 30 95 45 100 60 C 105 45 120 30 140 40 C 180 60 170 120 100 180 Z" fill="#ff2d6f" stroke="#ffd1e8" stroke-width="3"/>
-        </svg>
-      </div>
-    </div>
-    <div class="always-text hidden" id="always-text">
-      <span>I</span><span> </span><span>a</span><span>l</span><span>w</span><span>a</span><span>y</span><span>s</span><span> </span><span>l</span><span>o</span><span>v</span><span>e</span><span> </span><span>y</span><span>o</span><span>u</span>
-    </div>
-    <div class="love-card glass hidden" id="love-card">
-      <h2>HAPPY NEW YEAR, BABE</h2>
-      <p>I BORN IN 2009</p>
-      <p>BUT I REALLY FEEL MY LIFE WHEN I MEET YOU</p>
-      <p>THANK YOU FOR ENTER MY LIFE</p>
-      <p>MAKE MY LIFE BETTER JOYFULL AND LOVELY</p>
-      <p>I ALWAYS LOVE YOU , CARE YOU, MISS YOU , HUG YOU , KISS YOU , WITH SEX YOU , AND ALSO MARRIAGE WITH YOU</p>
-      <p class="final-line">LOVE YOU SO MUCH</p>
-      <a class="ghost-btn" href="index.html" style="text-decoration:none;display:block;margin-top:20px">← BACK TO HOME</a>
-    </div>
-  </section>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/shared-3d-bg.js"></script>
-<script src="js/sound.js"></script>
-<script type="module" src="js/princess.js"></script>
-<script src="js/live-extras.js"></script>
-<script src="js/personalize.js"></script>
-<script src="js/error-boundary.js"></script>
-<script src="js/force-nav.js"></script>
-
-<!-- hidden audio for Snowman song -->
 
 
 
-
-<!-- FIXED AUDIO -->
-<audio id="snowman-audio" src="assets/audio/Snowman.mp3" loop preload="auto" style="display:none"></audio>
-<button id="snowman-music-btn" onclick="window.__playMusic && window.__playMusic()" style="position:fixed;bottom:90px;right:20px;z-index:9999;width:52px;height:52px;border-radius:50%;background:rgba(255,45,111,0.9);border:2px solid #fff;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 20px rgba(255,45,111,0.5);display:flex;align-items:center;justify-content:center" title="Play music">🎵</button>
+<!-- ═══ AUDIO FIX ═══ -->
+<audio id="bgm" src="assets/audio/Snowman.mp3" loop preload="auto" style="display:none"></audio>
+<button id="bgm-toggle" aria-label="Toggle music" style="position:fixed;bottom:20px;right:20px;z-index:9999;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ff2d6f,#b0155c);border:2px solid #fff;color:#fff;font-size:24px;cursor:pointer;box-shadow:0 6px 22px rgba(255,45,111,0.6);display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif">♪</button>
 <script>
-window.__playMusic = function(){
-  var a = document.getElementById('snowman-audio');
-  if (!a) return;
+(function(){
+  var a = document.getElementById('bgm');
+  var btn = document.getElementById('bgm-toggle');
+  if (!a || !btn) return;
   a.volume = 0.55;
   a.loop = true;
-  if (a.paused) { a.play().then(function(){ document.getElementById('snowman-music-btn').textContent = '⏸'; }).catch(function(e){ console.error('audio play fail', e); }); }
-  else { a.pause(); document.getElementById('snowman-music-btn').textContent = '🎵'; }
-};
-document.addEventListener('DOMContentLoaded', function(){
-  var a = document.getElementById('snowman-audio');
-  if (!a) return;
-  var btn = document.getElementById('snowman-music-btn');
-  a.addEventListener('play', function(){ if (btn) btn.textContent = '⏸'; });
-  a.addEventListener('pause', function(){ if (btn) btn.textContent = '🎵'; });
-  // auto-play attempt
-  a.volume = 0.55;
-  a.loop = true;
-  a.play().then(function(){ if (btn) btn.textContent = '⏸'; }).catch(function(){});
-  // on first user interaction
+
+  function updateIcon(){
+    btn.textContent = a.paused ? '♪' : '❚❚';
+  }
+  function play(){
+    a.play().then(updateIcon).catch(function(e){ console.log('audio fail:', e.name); });
+  }
+  function toggle(){
+    if (a.paused) play();
+    else { a.pause(); updateIcon(); }
+  }
+  btn.addEventListener('click', toggle);
+  a.addEventListener('play', updateIcon);
+  a.addEventListener('pause', updateIcon);
+  // auto play attempt
+  play();
+  // first interaction fallback (browser policy)
   var firstTap = function(){
-    a.play().then(function(){ if (btn) btn.textContent = '⏸'; }).catch(function(){});
-    document.removeEventListener('click', firstTap);
+    if (a.paused) play();
     document.removeEventListener('touchstart', firstTap);
+    document.removeEventListener('click', firstTap);
   };
-  document.addEventListener('click', firstTap, { once: true });
   document.addEventListener('touchstart', firstTap, { once: true });
-});
+  document.addEventListener('click', firstTap, { once: true });
+})();
 </script>
 
 </body>

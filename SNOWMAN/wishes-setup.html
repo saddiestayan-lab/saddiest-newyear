@@ -49,49 +49,44 @@
   <div class="wm-sub">PRODUCED BY NICK</div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/shared-3d-bg.js"></script>
-<script src="js/sound.js"></script>
-<script src="js/personalize.js"></script>
-<script src="js/error-boundary.js"></script>
-<script src="js/force-nav.js"></script>
-
-<!-- hidden audio for Snowman song -->
 
 
 
-
-<!-- FIXED AUDIO -->
-<audio id="snowman-audio" src="assets/audio/Snowman.mp3" loop preload="auto" style="display:none"></audio>
-<button id="snowman-music-btn" onclick="window.__playMusic && window.__playMusic()" style="position:fixed;bottom:90px;right:20px;z-index:9999;width:52px;height:52px;border-radius:50%;background:rgba(255,45,111,0.9);border:2px solid #fff;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 20px rgba(255,45,111,0.5);display:flex;align-items:center;justify-content:center" title="Play music">🎵</button>
+<!-- ═══ AUDIO FIX ═══ -->
+<audio id="bgm" src="assets/audio/Snowman.mp3" loop preload="auto" style="display:none"></audio>
+<button id="bgm-toggle" aria-label="Toggle music" style="position:fixed;bottom:20px;right:20px;z-index:9999;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ff2d6f,#b0155c);border:2px solid #fff;color:#fff;font-size:24px;cursor:pointer;box-shadow:0 6px 22px rgba(255,45,111,0.6);display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif">♪</button>
 <script>
-window.__playMusic = function(){
-  var a = document.getElementById('snowman-audio');
-  if (!a) return;
+(function(){
+  var a = document.getElementById('bgm');
+  var btn = document.getElementById('bgm-toggle');
+  if (!a || !btn) return;
   a.volume = 0.55;
   a.loop = true;
-  if (a.paused) { a.play().then(function(){ document.getElementById('snowman-music-btn').textContent = '⏸'; }).catch(function(e){ console.error('audio play fail', e); }); }
-  else { a.pause(); document.getElementById('snowman-music-btn').textContent = '🎵'; }
-};
-document.addEventListener('DOMContentLoaded', function(){
-  var a = document.getElementById('snowman-audio');
-  if (!a) return;
-  var btn = document.getElementById('snowman-music-btn');
-  a.addEventListener('play', function(){ if (btn) btn.textContent = '⏸'; });
-  a.addEventListener('pause', function(){ if (btn) btn.textContent = '🎵'; });
-  // auto-play attempt
-  a.volume = 0.55;
-  a.loop = true;
-  a.play().then(function(){ if (btn) btn.textContent = '⏸'; }).catch(function(){});
-  // on first user interaction
+
+  function updateIcon(){
+    btn.textContent = a.paused ? '♪' : '❚❚';
+  }
+  function play(){
+    a.play().then(updateIcon).catch(function(e){ console.log('audio fail:', e.name); });
+  }
+  function toggle(){
+    if (a.paused) play();
+    else { a.pause(); updateIcon(); }
+  }
+  btn.addEventListener('click', toggle);
+  a.addEventListener('play', updateIcon);
+  a.addEventListener('pause', updateIcon);
+  // auto play attempt
+  play();
+  // first interaction fallback (browser policy)
   var firstTap = function(){
-    a.play().then(function(){ if (btn) btn.textContent = '⏸'; }).catch(function(){});
-    document.removeEventListener('click', firstTap);
+    if (a.paused) play();
     document.removeEventListener('touchstart', firstTap);
+    document.removeEventListener('click', firstTap);
   };
-  document.addEventListener('click', firstTap, { once: true });
   document.addEventListener('touchstart', firstTap, { once: true });
-});
+  document.addEventListener('click', firstTap, { once: true });
+})();
 </script>
 
 </body>
