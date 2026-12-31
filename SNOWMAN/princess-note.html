@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Special Note — SADDIEST ERA 2027</title>
+<meta name="theme-color" content="#04060f">
+<link rel="stylesheet" href="css/aesthetic.css">
+<style>
+  body { background: radial-gradient(circle at 20% 20%, rgba(255,120,180,0.30), transparent 55%), radial-gradient(circle at 80% 80%, rgba(255,180,120,0.24), transparent 55%), linear-gradient(160deg,#3a1230 0%,#6b1e4a 50%,#2a0a22 100%); color: #f4f7ff; font-family: Rajdhani, sans-serif; margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 90px 20px 60px; text-align: center; }
+  .heart-stage { width: 160px; height: 160px; display: flex; align-items: center; justify-content: center; animation: beat 1.15s ease-in-out infinite; filter: drop-shadow(0 0 34px rgba(255,45,111,0.7)); cursor: pointer; }
+  .heart-stage.hidden { display: none; }
+  .big-heart, .big-heart svg { width: 100%; height: 100%; }
+  @keyframes beat { 0%,100%{transform:scale(1)} 25%{transform:scale(1.14)} 50%{transform:scale(.94)} 75%{transform:scale(1.09)} }
+  .always-text { font-family: Orbitron, sans-serif; font-size: clamp(26px, 6vw, 52px); letter-spacing: 6px; font-weight: 800; color: #ff5c9a; text-shadow: 0 0 36px rgba(255,92,154,0.9); display: flex; flex-wrap: wrap; justify-content: center; }
+  .always-text.hidden { display: none; }
+  .always-text span { display: inline-block; animation: pop .38s cubic-bezier(.2,.9,.3,1.5) both; }
+  @keyframes pop { from { opacity:0; transform:scale(0) rotate(-25deg); } to { opacity:1; transform:scale(1) rotate(0); } }
+  .always-text.fall span { animation: drop 1.15s cubic-bezier(.5,0,.9,.4) forwards; }
+  @keyframes drop { 0%{transform:translate(0,0) rotate(0);opacity:1} 100%{transform:translate(var(--dx),560px) rotate(var(--dr));opacity:0} }
+  .love-card { background: linear-gradient(135deg, rgba(28,34,58,0.72), rgba(18,22,38,0.55)); border: 1px solid rgba(200,220,255,0.28); border-radius: 26px; padding: 38px 32px; max-width: 560px; width: 100%; text-align: center; backdrop-filter: blur(24px); box-shadow: 0 24px 80px rgba(0,0,0,0.65); }
+  .love-card.hidden { display: none; }
+  .love-card h2 { font-family: Orbitron, sans-serif; font-size: clamp(20px, 4.2vw, 32px); letter-spacing: 3px; color: #ffd1e8; margin: 0 0 18px; text-shadow: 0 0 28px rgba(255,150,200,0.65); }
+  .love-card p { font-size: 14px; line-height: 1.9; margin: 7px 0; opacity: .96; }
+  .love-card .final-line { margin-top: 20px; font-weight: 800; letter-spacing: 2px; color: #ff2d6f; font-size: 15px; }
+  .home { display: block; text-align: center; margin-top: 20px; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 11px; letter-spacing: 2px; }
+  .back { position: fixed; top: 18px; left: 18px; padding: 10px 18px; background: rgba(18,22,38,0.7); border: 1px solid rgba(200,220,255,0.3); border-radius: 12px; color: #f4f7ff; text-decoration: none; font-family: Orbitron, sans-serif; font-size: 11px; letter-spacing: 2px; }
+  .wm { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); text-align: center; font-family: Orbitron, sans-serif; opacity: 0.55; }
+  .wm-main { font-size: 10px; letter-spacing: 3px; color: #ffd1e8; }
+  .wm-sub { font-size: 8px; letter-spacing: 2.5px; color: #7ab8ff; }
+</style></head><body>
+<a href="princess-hub.html" class="back">← BACK</a>
+
+<div class="heart-stage" id="heart-stage">
+  <div class="big-heart">
+    <svg viewBox="0 0 200 200">
+      <path d="M100 180 C 30 120 20 60 60 40 C 80 30 95 45 100 60 C 105 45 120 30 140 40 C 180 60 170 120 100 180 Z" fill="#ff2d6f" stroke="#ffd1e8" stroke-width="3"/>
+    </svg>
+  </div>
+</div>
+
+<div class="always-text hidden" id="always-text">
+  <span>I</span><span> </span><span>a</span><span>l</span><span>w</span><span>a</span><span>y</span><span>s</span><span> </span><span>l</span><span>o</span><span>v</span><span>e</span><span> </span><span>y</span><span>o</span><span>u</span>
+</div>
+
+<div class="love-card hidden" id="love-card">
+  <h2>HAPPY NEW YEAR, BABE</h2>
+  <p>I BORN IN 2009</p>
+  <p>BUT I REALLY FEEL MY LIFE WHEN I MEET YOU</p>
+  <p>THANK YOU FOR ENTER MY LIFE</p>
+  <p>MAKE MY LIFE BETTER JOYFULL AND LOVELY</p>
+  <p>I ALWAYS LOVE YOU , CARE YOU, MISS YOU , HUG YOU , KISS YOU , WITH SEX YOU , AND ALSO MARRIAGE WITH YOU</p>
+  <p class="final-line">LOVE YOU SO MUCH</p>
+  <a href="index.html" class="home">← BACK TO HOME</a>
+</div>
+
+<div class="wm"><div class="wm-main">MADE BY SADDIEST</div><div class="wm-sub">PRODUCED BY NICK</div></div>
+
+<script>
+(function(){
+  var heart = document.getElementById('heart-stage');
+  var text = document.getElementById('always-text');
+  var card = document.getElementById('love-card');
+  if (!heart || !text || !card) return;
+
+  var letters = text.querySelectorAll('span');
+  letters.forEach(function(s, i){ s.style.animationDelay = (i * 45) + 'ms'; });
+
+  // sequence: heart → letters → break → card
+  setTimeout(function(){
+    heart.classList.add('hidden');
+    text.classList.remove('hidden');
+    letters.forEach(function(s, i){
+      s.style.animation = 'none';
+      void s.offsetWidth;
+      s.style.animation = '';
+      s.style.animationDelay = (i * 45) + 'ms';
+    });
+  }, 1800);
+
+  setTimeout(function(){
+    letters.forEach(function(s){
+      var dx = (Math.random() * 400 - 200).toFixed(0);
+      var dr = (Math.random() * 720 - 360).toFixed(0);
+      s.style.setProperty('--dx', dx + 'px');
+      s.style.setProperty('--dr', dr + 'deg');
+      s.style.animationDelay = (Math.random() * 300) + 'ms';
+    });
+    text.classList.add('fall');
+  }, 3200);
+
+  setTimeout(function(){
+    text.classList.add('hidden');
+    card.classList.remove('hidden');
+  }, 4600);
+
+  // heart click
+  heart.addEventListener('click', function(){
+    heart.style.animation = 'none';
+    void heart.offsetWidth;
+    heart.style.animation = 'beat 1.15s ease-in-out infinite';
+  });
+})();
+</script>
+</body></html>

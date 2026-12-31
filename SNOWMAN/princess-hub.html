@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Princess Hub — SADDIEST ERA 2027</title>
+<meta name="theme-color" content="#04060f">
+<link rel="stylesheet" href="css/aesthetic.css">
+<style>
+  body { background: radial-gradient(circle at 20% 20%, rgba(255,120,180,0.30), transparent 55%), radial-gradient(circle at 80% 80%, rgba(255,180,120,0.24), transparent 55%), linear-gradient(160deg,#3a1230 0%,#6b1e4a 50%,#2a0a22 100%); color: #f4f7ff; font-family: Rajdhani, sans-serif; margin: 0; min-height: 100vh; padding: 90px 20px 60px; }
+  .hub-head { text-align: center; margin-bottom: 30px; }
+  .note-btn { display: inline-block; padding: 16px 32px; font-family: Orbitron, sans-serif; font-size: 13px; letter-spacing: 2.5px; font-weight: 800; color: #1b1200; background: linear-gradient(135deg,#ffc857,#c98a1a); border: 1px solid #ffe4a1; border-radius: 16px; text-decoration: none; box-shadow: 0 6px 26px rgba(255,200,87,0.6); }
+  .quote-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1240px; margin: 0 auto; }
+  .quote-card { background: linear-gradient(135deg, rgba(255,45,111,0.22), rgba(255,140,180,0.10)); border: 1px solid rgba(255,140,180,0.4); border-radius: 16px; padding: 20px 16px; font-size: 12px; line-height: 1.65; color: #ffdbe9; text-align: center; backdrop-filter: blur(12px); box-shadow: 0 10px 34px rgba(0,0,0,0.4); transition: transform .35s ease, box-shadow .35s ease; opacity: 0; animation: fade-in 0.6s ease forwards; }
+  @keyframes fade-in { to { opacity: 1; } }
+  .quote-card:hover { transform: translateY(-6px) scale(1.04); box-shadow: 0 16px 52px rgba(255,45,111,0.55); }
+  .back { position: fixed; top: 18px; left: 18px; padding: 10px 18px; background: rgba(18,22,38,0.7); border: 1px solid rgba(200,220,255,0.3); border-radius: 12px; color: #f4f7ff; text-decoration: none; font-family: Orbitron, sans-serif; font-size: 11px; letter-spacing: 2px; }
+  .wm { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); text-align: center; font-family: Orbitron, sans-serif; opacity: 0.55; }
+  .wm-main { font-size: 10px; letter-spacing: 3px; color: #ffd1e8; }
+  .wm-sub { font-size: 8px; letter-spacing: 2.5px; color: #7ab8ff; }
+  @media (max-width: 640px) { .quote-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .quote-card { font-size: 11px; padding: 14px 10px; } }
+</style></head><body>
+<a href="princess.html" class="back">← BACK</a>
+
+<div class="hub-head">
+  <a href="princess-note.html" class="note-btn">SPECIAL NOTE</a>
+</div>
+
+<div class="quote-grid" id="quote-grid"></div>
+
+<div class="wm"><div class="wm-main">MADE BY SADDIEST</div><div class="wm-sub">PRODUCED BY NICK</div></div>
+
+<script>
+(function(){
+  var quotes = [
+    "You are my favourite notification ❤️",
+    "Every snowflake reminds me of you ❄️",
+    "My heart beats your name 💓",
+    "You make the winter feel warm 🔥",
+    "You're the aurora of my night ✨",
+    "I fell for you, and I'm still falling 💫",
+    "Your laugh is my favourite song 🎵",
+    "You're my safe place 🏡",
+    "With you, even silence is beautiful 🤍",
+    "You are my forever person 💍",
+    "You + me = home 🫶",
+    "You light up my darkest days ☀️",
+    "I love you more than yesterday 🌹",
+    "You are my favourite chapter 📖",
+    "You turn moments into memories 🌙",
+    "Forever isn't enough with you ♾️"
+  ];
+  var grid = document.getElementById('quote-grid');
+  if (!grid) return;
+  quotes.forEach(function(q, i){
+    var card = document.createElement('div');
+    card.className = 'quote-card';
+    card.style.animationDelay = (i * 0.06) + 's';
+    card.textContent = q;
+    grid.appendChild(card);
+  });
+})();
+</script>
+</body></html>
