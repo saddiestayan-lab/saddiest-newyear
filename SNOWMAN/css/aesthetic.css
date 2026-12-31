@@ -1090,3 +1090,20 @@ button, a, select { min-height: 44px; min-width: 44px; }
   -webkit-tap-highlight-color: rgba(255, 45, 111, 0.3) !important;
   touch-action: manipulation !important;
 }
+
+/* ═══ LAST RESORT: title solid color — no background-clip ═══ */
+.home-title,
+h1.home-title,
+#hero-title {
+  color: #ffd1e8 !important;
+  -webkit-text-fill-color: #ffd1e8 !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  text-shadow: 0 0 40px rgba(255, 45, 111, 0.9), 0 0 80px rgba(255, 200, 87, 0.5) !important;
+  font-size: clamp(36px, 9vw, 68px) !important;
+}
