@@ -5,64 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Princess — SADDIEST ERA 2027</title>
 <meta name="theme-color" content="#04060f">
-<meta property="og:title" content="Princess — SADDIEST ERA 2027">
-<meta property="og:description" content="A secret note for you 💖">
 <link rel="stylesheet" href="css/wishes.css">
 <link rel="stylesheet" href="css/aesthetic.css">
+<link rel="stylesheet" href="css/emergency-fix.css">
+<link rel="stylesheet" href="css/touch-fix.css">
 <style>
   #shared-bg-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
   body > *:not(#shared-bg-container) { position: relative; z-index: 1; }
-  #princess-root.overlay-root { position: relative !important; inset: auto !important; min-height: 100vh; padding: 80px 20px 100px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
-  #princess-root .wish-layer { position: relative !important; inset: auto !important; min-height: auto !important; width: 100% !important; padding: 20px !important; }
-  #princess-root .wish-layer.hidden { display: none !important; }
-  .back-link { position: fixed; top: 18px; left: 18px; z-index: 5000; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: rgba(18,22,38,0.7); border: 1px solid rgba(200,220,255,0.3); border-radius: 12px; color: #f4f7ff; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 2px; text-decoration: none; backdrop-filter: blur(14px); }
-  .back-link:hover { border-color: #ff8ab8; box-shadow: 0 4px 18px rgba(255,138,184,0.4); }
+  .date-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 22px 0; }
+  .date-row span { font-size: 22px; opacity: .6; color: #fff; }
+  .date-sel { background: rgba(255,255,255,0.08); border: 1px solid rgba(200,220,255,0.28); color: #f4f7ff; padding: 12px 16px; border-radius: 11px; font-size: 16px; min-width: 80px; text-align: center; cursor: pointer; font-family: Rajdhani, sans-serif; }
+  .date-sel option { background: #1a1c2e; color: #fff; }
+  .lock-error { color: #ff7a9c; font-size: 12px; letter-spacing: 2px; margin-top: 16px; }
+  .lock-error.hidden { display: none; }
+  .lock-card { background: linear-gradient(135deg, rgba(28,34,58,0.72), rgba(18,22,38,0.55)); border: 1px solid rgba(200,220,255,0.28); border-radius: 26px; padding: 38px 32px; max-width: 560px; width: 100%; text-align: center; color: #f4f7ff; backdrop-filter: blur(24px); box-shadow: 0 24px 80px rgba(0,0,0,0.65); }
+  .layer-title { font-family: 'Orbitron', sans-serif; font-size: clamp(22px,4.8vw,36px); letter-spacing: 3px; margin: 0 0 8px; color: #ffd1e8; text-shadow: 0 0 28px rgba(255,150,200,0.55); }
+  .big-btn { display: inline-block; margin-top: 24px; padding: 16px 30px; font-family: 'Orbitron', sans-serif; font-size: 13px; letter-spacing: 2.5px; font-weight: 800; color: #fff; background: linear-gradient(135deg,#ff2d6f,#b0155c); border: 1px solid #ff9ec4; border-radius: 16px; cursor: pointer; text-transform: uppercase; text-decoration: none; box-shadow: 0 6px 26px rgba(255,45,111,0.5); }
+  .page-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 90px 20px 120px; }
 </style>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+</head>
+<body>
+<a href="index.html" class="back-link princess">← HOME</a>
+<div class="page-steps">
+  <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+</div>
+<div id="shared-bg-container"></div>
+<div class="page-bg-glow"></div>
 
+<div class="page-wrap">
+  <div class="lock-card glass">
+    <h2 class="layer-title">WHEN LORD NICK BORN ?</h2>
+    <div class="date-row">
+      <select id="d-birth" class="date-sel"></select>
+      <span>|</span>
+      <select id="m-birth" class="date-sel"></select>
+      <span>|</span>
+      <select id="y-birth" class="date-sel"></select>
+    </div>
+    <button class="big-btn" id="btn-unlock">UNLOCK</button>
+    <p class="lock-error hidden" id="lock-error">WRONG DATE — TRY AGAIN</p>
+  </div>
+</div>
 
+<div id="saddiest-watermark">
+  <div class="wm-main">MADE BY SADDIEST</div>
+  <div class="wm-sub">PRODUCED BY NICK</div>
+</div>
 
-
-<!-- ═══ AUDIO FIX ═══ -->
-<audio id="bgm" src="assets/audio/Snowman.mp3" loop preload="auto" style="display:none"></audio>
-<button id="bgm-toggle" aria-label="Toggle music" style="position:fixed;bottom:20px;right:20px;z-index:9999;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ff2d6f,#b0155c);border:2px solid #fff;color:#fff;font-size:24px;cursor:pointer;box-shadow:0 6px 22px rgba(255,45,111,0.6);display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif">♪</button>
-<script>
-(function(){
-  var a = document.getElementById('bgm');
-  var btn = document.getElementById('bgm-toggle');
-  if (!a || !btn) return;
-  a.volume = 0.55;
-  a.loop = true;
-
-  function updateIcon(){
-    btn.textContent = a.paused ? '♪' : '❚❚';
-  }
-  function play(){
-    a.play().then(updateIcon).catch(function(e){ console.log('audio fail:', e.name); });
-  }
-  function toggle(){
-    if (a.paused) play();
-    else { a.pause(); updateIcon(); }
-  }
-  btn.addEventListener('click', toggle);
-  a.addEventListener('play', updateIcon);
-  a.addEventListener('pause', updateIcon);
-  // auto play attempt
-  play();
-  // first interaction fallback (browser policy)
-  var firstTap = function(){
-    if (a.paused) play();
-    document.removeEventListener('touchstart', firstTap);
-    document.removeEventListener('click', firstTap);
-  };
-  document.addEventListener('touchstart', firstTap, { once: true });
-  document.addEventListener('click', firstTap, { once: true });
-})();
-</script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/shared-3d-bg.js"></script>
+<script src="js/sound.js"></script>
 <script src="js/princess-lock.js"></script>
 </body>
 </html>
