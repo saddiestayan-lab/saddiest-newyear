@@ -103,3 +103,27 @@ document.addEventListener('keydown', (e) => {
     root.classList.add('hidden');
   }
 });
+
+// ═══ WISH WALL — recent public wishes ═══
+function showWishWall(){
+  const wall = document.getElementById('saddiest-wish-wall');
+  if (!wall) return;
+  const list = JSON.parse(localStorage.getItem('saddiest_public_wishes') || '[]');
+  if (list.length === 0) {
+    // seed with sample
+    const samples = [
+      '🎉 happy new year from Mumbai!',
+      '✨ wishing everyone love',
+      '❄️ snowman says hi',
+      '🎁 got my gift!',
+      '💖 princess is the best',
+    ];
+    const seeded = samples.map(t => ({ text: t, at: Date.now() }));
+    localStorage.setItem('saddiest_public_wishes', JSON.stringify(seeded));
+    return showWishWall();
+  }
+  wall.innerHTML = '<div class="wall-title">Recent wishes</div>' +
+    list.slice(0, 4).map(w => '<div class="wall-item">' + w.text + '</div>').join('');
+  wall.classList.add('show');
+}
+setTimeout(showWishWall, 3000);

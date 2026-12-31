@@ -113,6 +113,7 @@ function attachHeartClick(){
   heart.style.cursor = 'pointer';
   heart.addEventListener('click', function(){
     if (window.burstHearts) window.burstHearts(innerWidth/2, innerHeight/2);
+    if (window.saddiestSound) window.saddiestSound.heart();
     heart.style.animation = 'none';
     void heart.offsetWidth;
     heart.style.animation = 'beat 1.15s ease-in-out infinite';
@@ -129,7 +130,7 @@ function buildHub() {
     card.style.setProperty('--rot', `${rot}deg`);
     card.style.setProperty('--ty', `${ty}px`);
     card.textContent = q;
-    attachTilt(card);
+    attachTilt(card); card.classList.add('reveal'); card.style.animationDelay = (i * 0.08) + 's';
     quoteGrid.appendChild(card);
   });
 }
@@ -139,6 +140,22 @@ btnNote.addEventListener('click', (e) => {
   showLayer('princess-note');
   playNoteSequence();
 });
+
+
+// ═══ heart break visual burst ═══
+function breakBurst(){
+  for (let i = 0; i < 20; i++){
+    const p = document.createElement('div');
+    p.className = 'heart-break-burst';
+    p.textContent = '❤';
+    p.style.left = (Math.random() * window.innerWidth) + 'px';
+    p.style.top = (window.innerHeight / 2) + 'px';
+    p.style.setProperty('--dx', ((Math.random() - 0.5) * 300) + 'px');
+    p.style.setProperty('--dr', ((Math.random() - 0.5) * 720) + 'deg');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 2000);
+  }
+}
 
 function playNoteSequence() {
   const heartStage = document.getElementById('heart-stage');

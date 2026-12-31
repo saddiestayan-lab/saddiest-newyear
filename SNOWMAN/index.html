@@ -519,7 +519,7 @@ if ('serviceWorker' in navigator) {
 <!-- ═══ HERO SECTION ═══ -->
 <section id="saddiest-home">
   <div class="home-hero tilt-card" data-tilt>
-    <h1 class="home-title">SADDIEST ERA</h1>
+    <h1 class="home-title" id="hero-title">SADDIEST ERA</h1>
     <p class="home-sub">New Year 2027 · 800+ Subscribers</p>
 
     <div id="countdown">
@@ -784,5 +784,51 @@ if ('serviceWorker' in navigator) {
 </script>
 
 <script src="js/scene-fix.js"></script>
+
+<script src="js/sound.js"></script>
+<script src="js/snowman-react.js"></script>
+<script src="js/countdown-fireworks.js"></script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var t = document.getElementById('hero-title');
+  if (!t) return;
+  var txt = t.textContent;
+  t.innerHTML = '';
+  txt.split('').forEach(function(ch, i){
+    var s = document.createElement('span');
+    s.className = 'h-letter';
+    s.textContent = ch === ' ' ? '\u00A0' : ch;
+    s.style.animationDelay = (i * 0.06) + 's';
+    t.appendChild(s);
+  });
+});
+</script>
+
+
+<!-- ═══ WISH WALL ═══ -->
+<div id="saddiest-wish-wall"></div>
+
+<!-- ═══ UPDATE BADGE ═══ -->
+<div id="saddiest-update-badge" onclick="this.remove();">✨ v2.0</div>
+
+<!-- ═══ TOAST HELPER ═══ -->
+<script>
+window.showToast = function(msg, type){
+  var t = document.createElement('div');
+  t.className = 'saddiest-toast';
+  t.textContent = msg;
+  if (type === 'success') t.style.borderColor = '#5ef2a3';
+  if (type === 'error') t.style.borderColor = '#ff5c7c';
+  document.body.appendChild(t);
+  setTimeout(function(){
+    t.style.opacity = '0';
+    t.style.transition = 'opacity 0.3s ease';
+    setTimeout(function(){ t.remove(); }, 300);
+  }, 2500);
+};
+</script>
+
 </body>
 </html>
