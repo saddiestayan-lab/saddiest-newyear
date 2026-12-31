@@ -606,3 +606,29 @@ body { font-size: 16px; }
   pointer-events: auto !important;
   margin-top: 8vh !important;
 }
+
+/* ═══ FIX: canvas visible, home transparent ═══ */
+#saddiest-home {
+  background: transparent !important;
+  min-height: auto !important;
+  padding-top: 4vh !important;
+  margin: 0 !important;
+}
+#saddiest-home .home-hero {
+  background: rgba(18, 22, 38, 0.55) !important;
+  backdrop-filter: blur(18px) !important;
+}
+body {
+  background: #04060f !important;
+}
+canvas, #webgl-canvas-container canvas {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
