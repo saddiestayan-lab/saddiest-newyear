@@ -25,20 +25,18 @@ function markWishSent(){
 
 const root      = document.getElementById('wish-root');
 const btnOpen   = document.getElementById('btn-wishes');
+// null safe: on wishes.html btn-wishes doesn't exist
 const btnClose  = document.getElementById('btn-close-wishes');
 const btnClaim  = document.getElementById('btn-claim-final');
 
 let partyStarted = false;
 
 function track(event, props){ if (window.plausible) window.plausible(event, { props }); }
-btnOpen.addEventListener('click', () => track('wishes_opened'));
+if (btnOpen) btnOpen.addEventListener('click', () => track('wishes_opened'));
 btnClaim.addEventListener('click', () => track('wish_claimed'));
 
 
-btnOpen.addEventListener('click', () => {
-  root.classList.remove('hidden');
-  showLayer('wish-l1');
-});
+// wishes.html: root is always visible
 
 btnClose.addEventListener('click', () => {
   if (partyStarted) { closePartyScene(); partyStarted = false; }

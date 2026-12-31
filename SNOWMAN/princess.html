@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Princess — SADDIEST ERA 2027</title>
+<meta name="theme-color" content="#04060f">
+<meta property="og:title" content="Princess — SADDIEST ERA 2027">
+<meta property="og:description" content="A secret note for you 💖">
+<link rel="stylesheet" href="css/wishes.css">
+<link rel="stylesheet" href="css/aesthetic.css">
+<style>
+  #shared-bg-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  body > *:not(#shared-bg-container) { position: relative; z-index: 1; }
+  #princess-root.overlay-root { position: relative !important; inset: auto !important; min-height: 100vh; padding: 80px 20px 100px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+  #princess-root .wish-layer { position: relative !important; inset: auto !important; min-height: auto !important; width: 100% !important; padding: 20px !important; }
+  #princess-root .wish-layer.hidden { display: none !important; }
+  .back-link { position: fixed; top: 18px; left: 18px; z-index: 5000; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: rgba(18,22,38,0.7); border: 1px solid rgba(200,220,255,0.3); border-radius: 12px; color: #f4f7ff; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 2px; text-decoration: none; backdrop-filter: blur(14px); }
+  .back-link:hover { border-color: #ff8ab8; box-shadow: 0 4px 18px rgba(255,138,184,0.4); }
+</style>
+</head>
+<body>
+<a href="index.html" class="back-link">← BACK</a>
+<div id="shared-bg-container"></div>
+
+<div id="princess-root" class="overlay-root">
+
+  <section class="wish-layer" id="princess-lock">
+    <div class="lock-card glass">
+      <h2 class="layer-title">WHEN LORD NICK BORN ?</h2>
+      <div class="date-row">
+        <select id="d-birth" class="date-sel"></select>
+        <span>|</span>
+        <select id="m-birth" class="date-sel"></select>
+        <span>|</span>
+        <select id="y-birth" class="date-sel"></select>
+      </div>
+      <button class="big-btn" id="btn-unlock">UNLOCK</button>
+      <p class="lock-error hidden" id="lock-error">WRONG DATE — TRY AGAIN</p>
+    </div>
+  </section>
+
+  <section class="wish-layer hidden" id="princess-hub">
+    <button class="big-btn gold note-btn" id="btn-note">SPECIAL NOTE</button>
+    <div class="quote-grid" id="quote-grid"></div>
+  </section>
+
+  <section class="wish-layer hidden" id="princess-note">
+    <div class="heart-stage" id="heart-stage">
+      <div class="big-heart" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <path d="M100 180 C 30 120 20 60 60 40 C 80 30 95 45 100 60 C 105 45 120 30 140 40 C 180 60 170 120 100 180 Z" fill="#ff2d6f" stroke="#ffd1e8" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="always-text hidden" id="always-text">
+      <span>I</span><span> </span><span>a</span><span>l</span><span>w</span><span>a</span><span>y</span><span>s</span><span> </span><span>l</span><span>o</span><span>v</span><span>e</span><span> </span><span>y</span><span>o</span><span>u</span>
+    </div>
+    <div class="love-card glass hidden" id="love-card">
+      <h2>HAPPY NEW YEAR BABE</h2>
+      <p>I BORN IN 2009</p>
+      <p>BUT I REALLY FEEL MY LIFE WHEN I MEET YOU</p>
+      <p>THANK YOU FOR ENTER MY LIFE</p>
+      <p>MAKE MY LIFE BETTER JOYFULL AND LOVELY</p>
+      <p>I ALWAYS LOVE YOU , CARE YOU, MISS YOU , HUG YOU , KISS YOU , WITH SEX YOU , AND ALSO MARRIAGE WITH YOU</p>
+      <p class="final-line">LOVE YOU SO MUCH</p>
+      <a class="ghost-btn" href="index.html" style="text-decoration:none;display:block;margin-top:20px">← BACK TO HOME</a>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/shared-3d-bg.js"></script>
+<script src="js/sound.js"></script>
+<script type="module" src="js/princess.js"></script>
+</body>
+</html>

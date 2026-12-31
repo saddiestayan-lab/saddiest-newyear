@@ -35,13 +35,9 @@ const lockError   = document.getElementById('lock-error');
 const quoteGrid   = document.getElementById('quote-grid');
 const btnNote     = document.getElementById('btn-note');
 
-btnOpen.addEventListener('click', () => {
-  root.classList.remove('hidden');
-  showLayer('princess-lock');
-  buildDateSelects();
-});
+// princess.html: root always visible
 
-btnClose.addEventListener('click', () => root.classList.add('hidden'));
+// no-op
 
 function buildDateSelects() {
   if (dSel.options.length === 0) {

@@ -534,8 +534,8 @@ if ('serviceWorker' in navigator) {
       A special wish is waiting for you.
     </p>
     <div class="home-cta">
-      <button class="home-btn primary" onclick="document.getElementById('btn-wishes').click()">🎁 OPEN WISHES</button>
-      <button class="home-btn gold" onclick="document.getElementById('btn-princess').click()">👑 PRINCESS SECTION</button>
+      <a class="home-btn primary" href="wishes.html" style="text-decoration:none;display:inline-block;text-align:center">🎁 OPEN WISHES</a>
+      <a class="home-btn gold" href="princess.html" style="text-decoration:none;display:inline-block;text-align:center">👑 PRINCESS SECTION</a>
     </div>
   </div>
   <div class="scroll-hint">Scroll</div>
@@ -763,12 +763,10 @@ if ('serviceWorker' in navigator) {
   var fw = document.getElementById('float-wishes');
   var fp = document.getElementById('float-princess');
   if (fw) fw.addEventListener('click', function(){
-    var b = document.getElementById('btn-wishes');
-    if (b) b.click();
+    location.href = 'wishes.html';
   });
   if (fp) fp.addEventListener('click', function(){
-    var b = document.getElementById('btn-princess');
-    if (b) b.click();
+    location.href = 'princess.html';
   });
   // hover animation
   [fw, fp].forEach(function(btn){

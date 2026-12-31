@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Wishes — SADDIEST ERA 2027</title>
+<meta name="theme-color" content="#04060f">
+<meta property="og:title" content="Wishes — SADDIEST ERA 2027">
+<meta property="og:description" content="A special New Year wish for you ✨">
+<link rel="stylesheet" href="css/wishes.css">
+<link rel="stylesheet" href="css/aesthetic.css">
+<style>
+  #shared-bg-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  body > *:not(#shared-bg-container) { position: relative; z-index: 1; }
+  #wish-root.overlay-root { position: relative !important; inset: auto !important; min-height: 100vh; background: transparent !important; padding: 80px 20px 100px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+  #wish-root .wish-layer { position: relative !important; inset: auto !important; min-height: auto !important; width: 100% !important; padding: 20px !important; }
+  #wish-root .wish-layer.hidden { display: none !important; }
+  .back-link { position: fixed; top: 18px; left: 18px; z-index: 5000; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: rgba(18,22,38,0.7); border: 1px solid rgba(200,220,255,0.3); border-radius: 12px; color: #f4f7ff; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 2px; text-decoration: none; backdrop-filter: blur(14px); }
+  .back-link:hover { border-color: #7ab8ff; box-shadow: 0 4px 18px rgba(122,184,255,0.4); }
+</style>
+</head>
+<body>
+<a href="index.html" class="back-link">← BACK</a>
+<div id="shared-bg-container"></div>
+
+<div id="wish-root" class="overlay-root">
+
+  <section class="wish-layer" id="wish-l1">
+    <div class="wish-card glass">
+      <h1 class="layer-title">HAPPY NEW YEAR QT</h1>
+      <p class="layer-sub">HOPE YOU ENJOY THERE</p>
+      <div class="tulip-wrap">
+        <svg viewBox="0 0 200 340" class="tulip">
+          <defs>
+            <radialGradient id="petal" cx="50%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#ffd1e8"/><stop offset="55%" stop-color="#ff7ab8"/><stop offset="100%" stop-color="#c92c74"/>
+            </radialGradient>
+            <linearGradient id="stem" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#7cb342"/><stop offset="100%" stop-color="#33691e"/>
+            </linearGradient>
+          </defs>
+          <path d="M100 320 C 98 250 102 200 100 130" stroke="url(#stem)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M100 250 C 60 240 40 210 38 175 C 60 190 85 215 100 250 Z" fill="#558b2f"/>
+          <path d="M100 230 C 140 220 162 195 165 165 C 140 180 118 200 100 230 Z" fill="#689f38"/>
+          <path d="M100 40 C 55 55 45 115 62 145 C 78 160 92 150 100 140 Z" fill="url(#petal)" opacity="0.85"/>
+          <path d="M100 40 C 145 55 155 115 138 145 C 122 160 108 150 100 140 Z" fill="url(#petal)" opacity="0.85"/>
+          <path d="M100 45 C 78 60 72 105 85 140 C 92 145 100 140 100 135 C 100 140 108 145 115 140 C 128 105 122 60 100 45 Z" fill="url(#petal)"/>
+          <ellipse cx="100" cy="128" rx="6" ry="4" fill="#5d1a3d"/>
+        </svg>
+      </div>
+      <button class="big-btn" data-wish-next="wish-l2">SADDIEST ERA SPECIAL MEMBERS SUBSCRIPTION</button>
+    </div>
+  </section>
+
+  <section class="wish-layer hidden" id="wish-l2">
+    <div class="wish-card glass wide">
+      <h2 class="layer-title">HAPPY NEW YEAR CUTIE</h2>
+      <div class="layer-body">
+        <p>HOPE YOU FULFILLED YOUR DREAMS IN THIS YEAR .</p>
+        <p>GOD GAVE YOU JOY, HAPPYNESS , AND EVERY THING WHAT YOU WANT .</p>
+        <p>AND THANK YOU FOR JOINING "SADDIEST ERA"</p>
+        <p>FOR ME EVERY MEMEBER ÌS IMPORTANT OF THAT NETWORK, EMPIRE, CHANNEL, GROUP.</p>
+        <p>WISH YOU VERY VERY HAPPY NEW YEAR.</p>
+      </div>
+      <button class="big-btn" data-wish-next="wish-l3">ENTER THE PARTY</button>
+    </div>
+  </section>
+
+  <section class="wish-layer hidden" id="wish-l3">
+    <canvas id="party-canvas"></canvas>
+    <div class="party-hint">tap &amp; drag to look around</div>
+    <button class="big-btn party-btn" data-wish-next="wish-l4">CLAIM YOUR GIFT</button>
+  </section>
+
+  <section class="wish-layer hidden" id="wish-l4">
+    <div class="envelope-stage">
+      <div class="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body"></div>
+        <div class="envelope-sheet">
+          <h3>HAPPY NEW YEAR LORD NICK</h3>
+          <p>THIS YEARS BRING HAPPINESS LOVE AND JOY IN YOUR LIFE .</p>
+          <p>AND GOD GAVE YOU STRENGTH AND BEAUTY MORE ..</p>
+          <p>GOD DO COMPLETE YOUR ALL WISHES</p>
+          <p>I'M A SUBSCRIBER OF YOUR CHANNEL</p>
+        </div>
+      </div>
+    </div>
+    <button class="big-btn" id="btn-claim-final">SEND WISHES TO OWNER AND CLAIM YOUR NEW YEAR FILE</button>
+  </section>
+
+  <section class="wish-layer hidden" id="wish-setup">
+    <div class="setup-card glass">
+      <div class="file-icon" aria-hidden="true">📄</div>
+      <h3>SETUP</h3>
+      <ol class="setup-steps">
+        <li>OPEN FILE IN TERMUX / PYDROID</li>
+        <li>RUN FILE</li>
+        <li>ENTER YOUR TELEGRAM USER ID</li>
+        <li>ENTER YOUR TELEGRAM BOT TOKEN</li>
+        <li>WAIT FOR HIT</li>
+      </ol>
+      <div class="tips">
+        <p>SPECIAL TIP : USE PYDROID / TERMUX ARM32BIT</p>
+        <p>: DONT USE VPN</p>
+        <p>: IF STUCK YOUR FILE CHANGE MOBILE DATA TO WIFI | WIFI TO MOBILE DATA</p>
+        <p>: USE RESIDENCIAL PROXIES FOR FAST HIT</p>
+      </div>
+      <a id="download-link" class="big-btn gold" href="assets/gift.py" download="newyear_gift.py">DOWNLOAD NEW YEAR FILE</a>
+      <a class="ghost-btn" href="index.html" style="text-decoration:none;display:block;margin-top:14px">← BACK TO HOME</a>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/shared-3d-bg.js"></script>
+<script src="js/sound.js"></script>
+<script type="module" src="js/wishes.js"></script>
+</body>
+</html>
