@@ -71,24 +71,12 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
 <style>
   html, body { overflow-y: auto !important; overflow-x: hidden !important; }
 </style>
+  <link rel="stylesheet" href="css/aesthetic.css">
 </head>
 <body>
 
 <!-- ═══ HOME / LANDING SECTION (scrollable hero) ═══ -->
-<section id="saddiest-home">
-  <div class="home-hero">
-    <h1 class="home-title">SADDIEST ERA</h1>
-    <p class="home-sub">New Year 2027 · 1M+ Special</p>
-    <p class="home-desc">
-      Step into a winter night ✦ snowfall dancing on Sia's melody ✦<br>
-      A special wish is waiting for you. Tap below to begin.
-    </p>
-    <div class="home-cta">
-      <button class="home-btn primary" onclick="document.getElementById('btn-wishes').click()">🎁 OPEN WISHES</button>
-      <button class="home-btn gold" onclick="document.getElementById('btn-princess').click()">👑 PRINCESS SECTION</button>
-    </div>
-  </div>
-</section>
+
 
 
 
@@ -550,6 +538,203 @@ setTimeout(function(){
   setTimeout(fixCanvas, 500);
   setTimeout(fixCanvas, 1500);
   setTimeout(fixCanvas, 3000);
+})();
+</script>
+
+
+<!-- ═══ BG PARTICLES ═══ -->
+<div id="saddiest-bg-particles"></div>
+
+<!-- ═══ CUSTOM CURSOR ═══ -->
+<div id="saddiest-cursor">❄</div>
+
+<!-- ═══ HERO SECTION ═══ -->
+<section id="saddiest-home">
+  <div class="home-hero tilt-card" data-tilt>
+    <h1 class="home-title">SADDIEST ERA</h1>
+    <p class="home-sub">New Year 2027 · 1M+ Special</p>
+
+    <div id="countdown">
+      <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-label">Days</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">Hours</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">Mins</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">Secs</span></div>
+    </div>
+
+    <p class="home-desc">
+      Step into a winter night ✦ snowfall dancing on Sia's melody ✦<br>
+      A special wish is waiting for you.
+    </p>
+    <div class="home-cta">
+      <button class="home-btn primary" onclick="document.getElementById('btn-wishes').click()">🎁 OPEN WISHES</button>
+      <button class="home-btn gold" onclick="document.getElementById('btn-princess').click()">👑 PRINCESS SECTION</button>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ═══ FEATURES SECTION ═══ -->
+<section id="saddiest-features">
+  <h2 class="section-title">ONE NIGHT · THREE WORLDS</h2>
+  <p class="section-sub">Everything inside this experience</p>
+  <div class="features-grid">
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">❄️</span>
+      <h3 class="feature-title">3D Winter World</h3>
+      <p class="feature-desc">Snowman, aurora, snowfall, and Sia's melody — rendered live in your browser.</p>
+    </div>
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">🎁</span>
+      <h3 class="feature-title">Wishes Journey</h3>
+      <p class="feature-desc">Four layers of warmth — tulip, cutie card, 3D party, envelope, and gift.</p>
+    </div>
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">👑</span>
+      <h3 class="feature-title">Princess Section</h3>
+      <p class="feature-desc">A locked vault of love. Only she can open it — with a secret date.</p>
+    </div>
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">🎵</span>
+      <h3 class="feature-title">Live Audio</h3>
+      <p class="feature-desc">Snowman by Sia playing in the background, looped, forever.</p>
+    </div>
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">✨</span>
+      <h3 class="feature-title">Audio-Reactive</h3>
+      <p class="feature-desc">Snowfall dances to the beat. Aurora pulses with the melody.</p>
+    </div>
+    <div class="feature-card tilt-card" data-tilt>
+      <span class="feature-icon">💌</span>
+      <h3 class="feature-title">Secret Love Note</h3>
+      <p class="feature-desc">A heart that breaks into letters. A note that never fades.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS SECTION ═══ -->
+<section id="saddiest-stats">
+  <div class="stat-card"><span class="stat-num" data-count="1000000">0</span><span class="stat-label">Subscribers</span></div>
+  <div class="stat-card"><span class="stat-num" data-count="2027">0</span><span class="stat-label">Year</span></div>
+  <div class="stat-card"><span class="stat-num" data-count="3">0</span><span class="stat-label">Worlds</span></div>
+  <div class="stat-card"><span class="stat-num" data-count="100">0</span><span class="stat-label">Percent Love</span></div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="saddiest-footer">
+  <div class="footer-brand">SADDIEST ERA</div>
+  <div class="footer-links">
+    <a href="https://t.me/saddiest_era" target="_blank">Telegram</a>
+    <a href="#" onclick="if(window.saddiestShare) window.saddiestShare('SADDIEST'); return false;">Share</a>
+    <a href="https://github.com/saddiestayan-lab" target="_blank">GitHub</a>
+  </div>
+  <button class="share-btn" onclick="if(window.saddiestShare) window.saddiestShare('SADDIEST');">
+    ✦ Share this wish
+  </button>
+  <div class="footer-credit">Made with love · SADDIEST ERA · 2027</p>
+</footer>
+
+<script id="saddiest-aesthetic-js">
+(function(){
+  // ─── COUNTDOWN to Jan 1 2027 ───
+  var target = new Date('2027-01-01T00:00:00').getTime();
+  function tick(){
+    var now = Date.now();
+    var d = target - now;
+    if (d < 0) d = 0;
+    var days = Math.floor(d / 86400000);
+    var hours = Math.floor((d % 86400000) / 3600000);
+    var mins = Math.floor((d % 3600000) / 60000);
+    var secs = Math.floor((d % 60000) / 1000);
+    var pad = n => String(n).padStart(2, '0');
+    var e;
+    if ((e = document.getElementById('cd-days')))  e.textContent = pad(days);
+    if ((e = document.getElementById('cd-hours'))) e.textContent = pad(hours);
+    if ((e = document.getElementById('cd-mins')))  e.textContent = pad(mins);
+    if ((e = document.getElementById('cd-secs')))  e.textContent = pad(secs);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ─── BG PARTICLES ───
+  var bp = document.getElementById('saddiest-bg-particles');
+  if (bp) {
+    for (var i = 0; i < 40; i++) {
+      var p = document.createElement('div');
+      p.className = 'bg-particle';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.setProperty('--drift', ((Math.random() - 0.5) * 100) + 'px');
+      p.style.animationDuration = (10 + Math.random() * 15) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.opacity = 0.3 + Math.random() * 0.5;
+      p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+      bp.appendChild(p);
+    }
+  }
+
+  // ─── CUSTOM CURSOR ───
+  var cur = document.getElementById('saddiest-cursor');
+  if (cur && window.matchMedia('(hover: hover)').matches) {
+    var mouseX = 0, mouseY = 0;
+    document.addEventListener('mousemove', function(e){
+      mouseX = e.clientX; mouseY = e.clientY;
+      cur.style.left = mouseX + 'px';
+      cur.style.top = mouseY + 'px';
+      // trail particle
+      if (Math.random() < 0.3) {
+        var t = document.createElement('div');
+        t.className = 'cursor-trail';
+        t.style.left = mouseX + 'px';
+        t.style.top = mouseY + 'px';
+        document.body.appendChild(t);
+        setTimeout(function(){ t.remove(); }, 800);
+      }
+    });
+  }
+
+  // ─── TILT CARDS ───
+  document.querySelectorAll('[data-tilt]').forEach(function(el){
+    el.addEventListener('mousemove', function(e){
+      var r = el.getBoundingClientRect();
+      var x = e.clientX - r.left - r.width / 2;
+      var y = e.clientY - r.top - r.height / 2;
+      el.style.transform = 'perspective(800px) rotateY(' + (x / r.width * 14) + 'deg) rotateX(' + (-y / r.height * 14) + 'deg)';
+    });
+    el.addEventListener('mouseleave', function(){
+      el.style.transform = '';
+    });
+  });
+
+  // ─── SCROLL REVEAL ───
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.feature-card, .stat-card').forEach(function(el){ io.observe(el); });
+
+  // ─── ANIMATED NUMBERS ───
+  var statsIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        var el = entry.target;
+        var target = parseInt(el.dataset.count, 10);
+        var start = 0, duration = 2000, t0 = performance.now();
+        function step(t){
+          var p = Math.min((t - t0) / duration, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(start + (target - start) * eased).toLocaleString();
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = target.toLocaleString();
+        }
+        requestAnimationFrame(step);
+        statsIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num[data-count]').forEach(function(el){ statsIO.observe(el); });
 })();
 </script>
 
