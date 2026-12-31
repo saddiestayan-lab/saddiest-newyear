@@ -475,5 +475,23 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 
+
+<div id="dbg-box" style="position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.9);color:#0f0;font:11px monospace;padding:8px;z-index:99999;max-height:30vh;overflow:auto;white-space:pre-wrap"></div>
+<script>
+setTimeout(function(){
+  var b = document.getElementById('dbg-box');
+  var c = document.getElementById('webgl-canvas-container');
+  var t = typeof window.THREE;
+  b.textContent = 'canvas container: ' + (c ? 'exists' : 'NULL') + '\n' +
+    'height: ' + (c ? c.offsetHeight : '-') + '\n' +
+    'canvas tag: ' + (document.querySelector('canvas') ? 'exists' : 'NONE') + '\n' +
+    'THREE: ' + t + '\n' +
+    'scripts loaded: ' + document.scripts.length;
+  window.addEventListener('error', function(e){
+    b.textContent += '\nERROR: ' + e.message;
+  });
+}, 2000);
+</script>
+
 </body>
 </html>
