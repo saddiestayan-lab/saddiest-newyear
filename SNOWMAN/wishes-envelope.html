@@ -51,5 +51,27 @@
 <script src="js/error-boundary.js"></script>
 <script src="js/envelope-claim.js"></script>
 <script src="js/force-nav.js"></script>
+
+<!-- hidden audio for Snowman song -->
+<audio id="snowman-audio" loop preload="auto" style="display:none">
+  <source src="assets/audio/Snowman.mp3" type="audio/mpeg">
+</audio>
+<script src="js/audio.js"></script>
+<script>
+(function(){
+  function tryPlay(){
+    var a = document.getElementById('snowman-audio');
+    if (a && a.paused) {
+      a.volume = 0.5;
+      a.loop = true;
+      a.play().catch(function(){});
+    }
+  }
+  document.addEventListener('click', tryPlay, { once: true });
+  document.addEventListener('touchstart', tryPlay, { once: true });
+  setTimeout(tryPlay, 1500);
+})();
+</script>
+
 </body>
 </html>
