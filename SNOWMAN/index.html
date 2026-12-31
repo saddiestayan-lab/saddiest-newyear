@@ -473,54 +473,13 @@ if ('serviceWorker' in navigator) {
 </script>
 
 
-<div id="dbg-box" style="position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.9);color:#0f0;font:11px monospace;padding:8px;z-index:99999;max-height:30vh;overflow:auto;white-space:pre-wrap"></div>
-<script>
-setTimeout(function(){
-  var b = document.getElementById('dbg-box');
-  var c = document.getElementById('webgl-canvas-container');
-  var t = typeof window.THREE;
-  b.textContent = 'canvas container: ' + (c ? 'exists' : 'NULL') + '\n' +
-    'height: ' + (c ? c.offsetHeight : '-') + '\n' +
-    'canvas tag: ' + (document.querySelector('canvas') ? 'exists' : 'NONE') + '\n' +
-    'THREE: ' + t + '\n' +
-    'scripts loaded: ' + document.scripts.length;
-  window.addEventListener('error', function(e){
-    b.textContent += '\nERROR: ' + e.message;
-  });
-}, 2000);
-</script>
 
 
 
 
 
-<div id="dbg-status" style="position:fixed;top:70px;left:10px;right:10px;background:rgba(0,0,0,0.92);color:#0f0;font:11px monospace;padding:10px;z-index:99998;max-height:40vh;overflow:auto;white-space:pre-wrap;border:1px solid #0f0;border-radius:6px;"></div>
-<script>
-(function(){
-  var el = document.getElementById('dbg-status');
-  function log(msg){ el.textContent += msg + '\n'; }
 
-  // collect errors
-  window.addEventListener('error', function(e){
-    log('ERROR: ' + e.message + ' @ ' + (e.filename||'').split('/').pop() + ':' + e.lineno);
-  });
-  window.addEventListener('unhandledrejection', function(e){
-    log('REJECT: ' + (e.reason && e.reason.message || e.reason));
-  });
 
-  setTimeout(function(){
-    var c = document.getElementById('webgl-canvas-container');
-    var cv = document.querySelector('canvas');
-    log('canvas container: ' + (c ? 'exists h=' + c.offsetHeight : 'NULL'));
-    log('canvas tag: ' + (cv ? cv.width + 'x' + cv.height + ' style-h=' + cv.style.height : 'NONE'));
-    log('THREE: ' + (typeof window.THREE));
-    log('scripts: ' + document.scripts.length);
-    log('body overflow: ' + getComputedStyle(document.body).overflowY);
-    log('home section: ' + (document.getElementById('saddiest-home') ? 'exists' : 'missing'));
-    log('--- done ---');
-  }, 2500);
-})();
-</script>
 
 
 <script id="saddiest-canvas-fix">
@@ -749,5 +708,80 @@ setTimeout(function(){
 
 <script src="js/admin-login.js"></script>
 <script src="js/music-gate.js"></script>
+
+<!-- ═══ FLOATING CTA BUTTONS (always visible) ═══ -->
+<div id="saddiest-floating-cta" style="
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(18, 22, 38, 0.7);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(200, 220, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 45, 111, 0.2);
+">
+  <button id="float-wishes" style="
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff2d6f, #b0155c);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px rgba(255, 45, 111, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  ">🎁 Wishes</button>
+  <button id="float-princess" style="
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffc857, #c98a1a);
+    color: #1b1200;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px rgba(255, 200, 87, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  ">👑 Princess</button>
+</div>
+
+<script>
+(function(){
+  var fw = document.getElementById('float-wishes');
+  var fp = document.getElementById('float-princess');
+  if (fw) fw.addEventListener('click', function(){
+    var b = document.getElementById('btn-wishes');
+    if (b) b.click();
+  });
+  if (fp) fp.addEventListener('click', function(){
+    var b = document.getElementById('btn-princess');
+    if (b) b.click();
+  });
+  // hover animation
+  [fw, fp].forEach(function(btn){
+    if (!btn) return;
+    btn.addEventListener('mouseenter', function(){
+      btn.style.transform = 'translateY(-2px) scale(1.03)';
+    });
+    btn.addEventListener('mouseleave', function(){
+      btn.style.transform = '';
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
