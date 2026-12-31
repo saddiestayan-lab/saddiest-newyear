@@ -83,6 +83,12 @@ function openDashboard(){
         <button class="ds" id="dash-save-content">SAVE &amp; APPLY</button>
       </div>
       <div class="dp" data-panel="stats">
+        
+<h3>Wish activity (7 days)</h3>
+<div id="ad-chart" style="display:flex;align-items:flex-end;gap:8px;height:120px;margin:16px 0;padding:10px;background:rgba(255,255,255,0.04);border-radius:12px;">
+  <!-- bars injected -->
+</div>
+
         <h3>Stats</h3>
         
 <h3>Analytics</h3>
@@ -103,6 +109,22 @@ function openDashboard(){
     </div>`;
   document.body.appendChild(dash);
   setTimeout(function(){
+    var log = getLog();
+    var chart = document.getElementById('ad-chart');
+    if (chart) {
+      var days = [];
+      for (var i = 6; i >= 0; i--) {
+        var d = new Date(Date.now() - i * 86400000);
+        var dayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+        var dayEnd = dayStart + 86400000;
+        days.push(log.filter(function(e){ var t = new Date(e.at).getTime(); return t >= dayStart && t < dayEnd; }).length);
+      }
+      var max = Math.max.apply(null, days) || 1;
+      chart.innerHTML = days.map(function(v, i){
+        var h = Math.max(4, (v / max) * 100);
+        return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;height:'+h+'%;background:linear-gradient(180deg,#ff2d6f,#7ab8ff);border-radius:4px;min-height:4px"></div><span style="font-size:9px;color:#8fa8d0">'+(6-i===0?'Today':'D-'+(6-i))+'</span></div>';
+      }).join('');
+    }
     var st = calcStats();
     ['ad-total','ad-today','ad-week','ad-shares'].forEach(function(id){
       var el = document.getElementById(id);

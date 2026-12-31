@@ -30,3 +30,30 @@
     }, 2000);
   });
 })();
+
+// ═══ EASTER EGG: double tap snowman ═══
+(function(){
+  var taps = 0, timer = null;
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var cv = document.querySelector('canvas');
+      if (!cv) return;
+      cv.addEventListener('click', function(){
+        taps++;
+        if (taps === 2) {
+          taps = 0;
+          // secret message
+          if (window.showToast) {
+            window.showToast('❄ Secret: snowman loves you too ❤', 'success');
+          }
+          if (window.burstConfetti) {
+            window.burstConfetti(window.innerWidth/2, window.innerHeight/2, ['#ff2d6f', '#ffc857', '#7ab8ff']);
+          }
+          if (window.saddiestSound) window.saddiestSound.sparkle();
+        }
+        clearTimeout(timer);
+        timer = setTimeout(function(){ taps = 0; }, 600);
+      });
+    }, 2500);
+  });
+})();

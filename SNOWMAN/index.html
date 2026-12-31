@@ -594,17 +594,33 @@ if ('serviceWorker' in navigator) {
     <a href="https://t.me/saddiest_era" target="_blank">Telegram</a>
     <a href="#" onclick="if(window.saddiestShare) window.saddiestShare('SADDIEST'); return false;">Share</a>
     <a href="https://github.com/saddiestayan-lab" target="_blank">GitHub</a>
+    <a href="privacy.html">Privacy</a>
   </div>
   <button class="share-btn" onclick="if(window.saddiestShare) window.saddiestShare('SADDIEST');">
     ✦ Share this wish
   </button>
-  <div class="footer-credit">Made with love · SADDIEST ERA · 2027</p>
+  <div class="footer-credit">Made with love · SADDIEST ERA · 2027 · <span style="opacity:0.5">v2.1</span></p>
 </footer>
 
 <script id="saddiest-aesthetic-js">
 (function(){
   // ─── COUNTDOWN to Jan 1 2027 ───
   var target = new Date('2027-01-01T00:00:00').getTime();
+  // rollover: if past 2027, target 2028
+  if (Date.now() > target) {
+    target = new Date('2028-01-01T00:00:00').getTime();
+    // show banner once per session
+    if (!sessionStorage.getItem('ny2027_banner')) {
+      sessionStorage.setItem('ny2027_banner', '1');
+      setTimeout(function(){
+        var b = document.createElement('div');
+        b.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:99999;font-family:Orbitron,sans-serif;font-size:clamp(28px,7vw,60px);font-weight:900;color:#fff;text-shadow:0 0 40px #ff2d6f,0 0 80px #ffc857;letter-spacing:5px;text-align:center;animation:banner-pop 3s ease both;pointer-events:none';
+        b.textContent = 'HAPPY NEW YEAR 2027';
+        document.body.appendChild(b);
+        setTimeout(function(){ b.remove(); }, 3500);
+      }, 1500);
+    }
+  }
   function tick(){
     var now = Date.now();
     var d = target - now;
@@ -828,5 +844,6 @@ window.showToast = function(msg, type){
 };
 </script>
 
+<script src="js/live-extras.js"></script>
 </body>
 </html>

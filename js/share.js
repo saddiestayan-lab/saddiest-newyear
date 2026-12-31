@@ -125,3 +125,71 @@ export function getLeaderboard(){
 // ═══ helper for wishes.js to call ═══
 window.saddiestShare = shareWish;
 window.saddiestAddWish = addPublicWish;
+
+export function generateShareImageVariant(name, variant){
+  // variant: 'newyear' | 'birthday' | 'anniversary'
+  const W = 1200, H = 630;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  const palettes = {
+    newyear:    ['#04060f', '#0a1024', '#1a1040', '#ff2d6f', '#ffc857'],
+    birthday:   ['#1a0a2e', '#3d1a4a', '#6b2a6a', '#ffd166', '#ff7ab8'],
+    anniversary:['#0f0a1e', '#2a1a3a', '#4a2a5a', '#ff8ab8', '#ffc857'],
+  };
+  const titles = {
+    newyear:    ['SADDIEST ERA', 'NEW YEAR 2027'],
+    birthday:   ['HAPPY BIRTHDAY', 'FROM SADDIEST ERA'],
+    anniversary:['HAPPY ANNIVERSARY', 'FROM SADDIEST ERA'],
+  };
+  const palette = palettes[variant] || palettes.newyear;
+  const title = titles[variant] || titles.newyear;
+
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, palette[0]); g.addColorStop(0.5, palette[1]); g.addColorStop(1, palette[2]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  for (let i = 0; i < 200; i++){
+    ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.7})`;
+    ctx.beginPath(); ctx.arc(Math.random()*W, Math.random()*H, Math.random()*1.8, 0, Math.PI*2); ctx.fill();
+  }
+
+  ctx.fillStyle = palette[3];
+  ctx.font = 'bold 78px Orbitron, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(title[0], W/2, 180);
+  ctx.fillStyle = palette[4];
+  ctx.font = 'bold 48px Orbitron, sans-serif';
+  ctx.fillText(title[1], W/2, 260);
+  ctx.fillStyle = '#fff';
+  ctx.font = '32px Rajdhani, sans-serif';
+  ctx.fillText(`★ ${name} ★`, W/2, 400);
+  ctx.fillStyle = palette[4];
+  ctx.font = 'bold 20px Orbitron, sans-serif';
+  ctx.fillText('saddiestayan-lab.github.io/saddiest-newyear', W/2, 560);
+
+  return canvas;
+}
+
+export function shareWishVariant(variant, name = 'SADDIEST'){
+  const canvas = generateShareImageVariant(name, variant);
+  canvas.toBlob(async (blob) => {
+    const file = new File([blob], `saddiest-${variant}.png`, { type: 'image/png' });
+    try {
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: `SADDIEST ERA — ${variant}`,
+          text: 'Got a special wish from SADDIEST ERA ✨',
+          files: [file],
+        });
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `saddiest-${variant}.png`;
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+      }
+    } catch (e) {}
+  }, 'image/png');
+}
