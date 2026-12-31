@@ -92,6 +92,33 @@ style.textContent = `@keyframes shake {
 }`;
 document.head.appendChild(style);
 
+
+// ═══ 3D tilt on quote cards ═══
+function attachTilt(card){
+  card.addEventListener('mousemove', function(e){
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width / 2;
+    const y = e.clientY - r.top - r.height / 2;
+    card.style.transform = `rotate(0deg) translateY(-6px) scale(1.04) perspective(800px) rotateY(${x/r.width*12}deg) rotateX(${-y/r.height*12}deg)`;
+  });
+  card.addEventListener('mouseleave', function(){
+    card.style.transform = '';
+  });
+}
+
+// ═══ heart click burst ═══
+function attachHeartClick(){
+  const heart = document.querySelector('.heart-stage');
+  if (!heart) return;
+  heart.style.cursor = 'pointer';
+  heart.addEventListener('click', function(){
+    if (window.burstHearts) window.burstHearts(innerWidth/2, innerHeight/2);
+    heart.style.animation = 'none';
+    void heart.offsetWidth;
+    heart.style.animation = 'beat 1.15s ease-in-out infinite';
+  });
+}
+
 function buildHub() {
   quoteGrid.innerHTML = '';
   ROMANTIC_QUOTES.forEach((q) => {
@@ -102,6 +129,7 @@ function buildHub() {
     card.style.setProperty('--rot', `${rot}deg`);
     card.style.setProperty('--ty', `${ty}px`);
     card.textContent = q;
+    attachTilt(card);
     quoteGrid.appendChild(card);
   });
 }

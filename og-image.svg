@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#04060f"/>
+      <stop offset="50%" stop-color="#0a1024"/>
+      <stop offset="100%" stop-color="#1a1040"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ff2d6f" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ff2d6f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffd1e8"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#7ab8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="950" cy="315" r="300" fill="url(#glow)"/>
+  <text x="600" y="290" font-family="Orbitron, sans-serif" font-size="100" font-weight="900"
+        text-anchor="middle" fill="url(#txt)" letter-spacing="8">SADDIEST ERA</text>
+  <text x="600" y="370" font-family="Orbitron, sans-serif" font-size="44" font-weight="700"
+        text-anchor="middle" fill="#ffc857" letter-spacing="4">NEW YEAR 2027</text>
+  <text x="600" y="460" font-family="Rajdhani, sans-serif" font-size="28"
+        text-anchor="middle" fill="#f4f7ff" opacity="0.85">Open for your special New Year wish</text>
+  <text x="600" y="540" font-family="Orbitron, sans-serif" font-size="20"
+        text-anchor="middle" fill="#ff2d6f" letter-spacing="3">saddiestayan-lab.github.io</text>
+  <text x="1050" y="570" font-size="110" text-anchor="middle" opacity="0.9">❄</text>
+</svg>

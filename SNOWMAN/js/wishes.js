@@ -8,6 +8,21 @@ const WORKER_URL = "https://saddiest-wish.rihaankhan1024.workers.dev";
 const WORKER_KEY = "saddiest_era_2027_9f3a7c1e";   // worker side secret — dono jagah same
 const GIFT_FILE_URL = "assets/gift.py";
 
+// ═══ wish send cooldown (5 min per browser) ═══
+const COOLDOWN_KEY = 'saddiest_last_wish';
+const COOLDOWN_MS = 5 * 60 * 1000;
+
+function canSendWish(){
+  try {
+    const last = parseInt(localStorage.getItem(COOLDOWN_KEY) || '0', 10);
+    return (Date.now() - last) > COOLDOWN_MS;
+  } catch { return true; }
+}
+function markWishSent(){
+  try { localStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch {}
+}
+
+
 const root      = document.getElementById('wish-root');
 const btnOpen   = document.getElementById('btn-wishes');
 const btnClose  = document.getElementById('btn-close-wishes');

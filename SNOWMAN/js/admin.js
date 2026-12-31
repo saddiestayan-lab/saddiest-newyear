@@ -12,6 +12,14 @@ const DEFAULT_CONTENT = {
 };
 function getContent(){ try{ const r=localStorage.getItem(STORAGE_KEY); return r?JSON.parse(r):{...DEFAULT_CONTENT}; }catch{ return {...DEFAULT_CONTENT}; } }
 function saveContent(d){ localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+function calcStats(){
+  const log = getLog();
+  const now = Date.now();
+  const today = log.filter(e => new Date(e.at).toDateString() === new Date().toDateString()).length;
+  const week = log.filter(e => (now - new Date(e.at).getTime()) < 7*24*3600*1000).length;
+  const shares = parseInt(localStorage.getItem('saddiest_share_count') || '0', 10);
+  return { total: log.length, today, week, shares };
+}
 function getLog(){ try{ return JSON.parse(localStorage.getItem(LOG_KEY)||'[]'); }catch{ return []; } }
 function addLog(e){ const l=getLog(); l.unshift({...e,at:new Date().toISOString()}); if(l.length>200)l.length=200; localStorage.setItem(LOG_KEY, JSON.stringify(l)); }
 window.saddiestTrack = addLog;
@@ -76,6 +84,15 @@ function openDashboard(){
       </div>
       <div class="dp" data-panel="stats">
         <h3>Stats</h3>
+        
+<h3>Analytics</h3>
+<p style="font-size:14px;opacity:.8;margin-bottom:16px">
+  <strong>Total wish clicks:</strong> <span id="ad-total">0</span><br>
+  <strong>Today:</strong> <span id="ad-today">0</span><br>
+  <strong>This week:</strong> <span id="ad-week">0</span><br>
+  <strong>Total shares:</strong> <span id="ad-shares">0</span>
+</p>
+
         <p style="font-size:24px;color:#ffc857"><strong>${log.length}</strong> wish clicks logged</p>
       </div>
       <div class="dp" data-panel="log">
@@ -85,6 +102,13 @@ function openDashboard(){
       </div>
     </div>`;
   document.body.appendChild(dash);
+  setTimeout(function(){
+    var st = calcStats();
+    ['ad-total','ad-today','ad-week','ad-shares'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.textContent = st[id.split('-')[1]] || 0;
+    });
+  }, 100);
   dash.querySelectorAll('.dt').forEach(tab=>tab.addEventListener('click',()=>{
     dash.querySelectorAll('.dt').forEach(t=>t.classList.remove('active'));
     dash.querySelectorAll('.dp').forEach(p=>p.classList.remove('active'));
