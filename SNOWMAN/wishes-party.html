@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Party — SADDIEST ERA 2027</title>
+<meta name="theme-color" content="#04060f">
+<link rel="stylesheet" href="css/wishes.css">
+<link rel="stylesheet" href="css/aesthetic.css">
+<link rel="stylesheet" href="css/emergency-fix.css">
+<link rel="stylesheet" href="css/touch-fix.css">
+<style>
+  #shared-bg-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  body > *:not(#shared-bg-container) { position: relative; z-index: 1; }
+  #party-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
+  .party-overlay { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 90px 20px 120px; }
+  .party-overlay > * { pointer-events: auto; }
+</style>
+</head>
+<body>
+<a href="wishes-cutie.html" class="back-link">← BACK</a>
+<div class="page-steps">
+  <div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+</div>
+<div id="shared-bg-container"></div>
+<canvas id="party-canvas"></canvas>
+
+<div class="party-overlay">
+  <div class="party-banner">SADDIEST ERA PARTY</div>
+  <div style="text-align:center">
+    <div class="party-hint" style="position:static;margin-bottom:20px">tap &amp; drag to look around</div>
+    <a class="big-btn" href="wishes-envelope.html" style="text-decoration:none;display:inline-block;text-align:center">CLAIM YOUR GIFT</a>
+  </div>
+</div>
+
+<div id="saddiest-watermark">
+  <div class="wm-main">MADE BY SADDIEST</div>
+  <div class="wm-sub">PRODUCED BY NICK</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/personalize.js"></script>
+<script src="js/error-boundary.js"></script>
+<script src="js/force-nav.js"></script>
+<script type="module">
+import { openPartyScene } from './js/party3d.js';
+window.addEventListener('load', function(){
+  var c = document.getElementById('party-canvas');
+  if (c) setTimeout(function(){ openPartyScene(c); }, 400);
+});
+</script>
+</body>
+</html>
