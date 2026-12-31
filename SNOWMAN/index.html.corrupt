@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SADDIEST ERA — New Year 2027</title>
+
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#030816" />
+  <meta name="description" content="A breathtaking, fully interactive 3D winter night experience inspired by 'Snowman' by Sia. Complete with customizable moon, realistic snowfall, interactive snow terrain, 3D snowman, northern lights, and synchronized lyrics." />
+  
+  <title>Snowman — Sia · Interactive 3D Winter Night</title>
+
+  <!-- Snowflake SVG Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>" />
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+  <link rel="stylesheet" href="css/wishes.css">
+
+
+
+
+
+
+
+<style id="saddiest-ui-gate">
+/* ═══ non-admin: hide ALL original UI ═══ */
+body:not(.saddiest-admin) aside,
+body:not(.saddiest-admin) aside.panel,
+body:not(.saddiest-admin) .panel,
+body:not(.saddiest-admin) .settings-panel,
+body:not(.saddiest-admin) .winter-controls,
+body:not(.saddiest-admin) #lyrics-container,
+body:not(.saddiest-admin) #lyric-active,
+body:not(.saddiest-admin) #lyric-active-text,
+body:not(.saddiest-admin) #lyric-next,
+body:not(.saddiest-admin) #lyric-prev,
+body:not(.saddiest-admin) #intro-overlay,
+body:not(.saddiest-admin) #btn-enter-winter,
+body:not(.saddiest-admin) .music-bar,
+body:not(.saddiest-admin) .audio-bar,
+body:not(.saddiest-admin) .player-bar,
+body:not(.saddiest-admin) .bottom-bar { display: none !important; }
+
+/* every button not ours gets hidden */
+body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-close-wishes):not(#btn-claim-final):not(#btn-unlock):not(#btn-note):not(#btn-princess-close):not([data-wish-next]) {
+  display: none !important;
+}
+
+/* humare HUD buttons + overlays always visible */
+#hud-top-right, #hud-top-center { display: flex !important; }
+#webgl-canvas-container { display: block !important; }
+</style>
+
+
+<meta property="og:title" content="SADDIEST ERA — Happy New Year 2027">
+<meta property="og:description" content="Open for a special New Year wish from SADDIEST ERA ✨">
+<meta property="og:image" content="https://saddiestayan-lab.github.io/saddiest-newyear/og-image.png">
+<meta property="og:url" content="https://saddiestayan-lab.github.io/saddiest-newyear/SNOWMAN/index.html">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04060f">
+
+<link rel="manifest" href="manifest.json">
+
+
+
+<!-- ═══ AUDIO FIX ═══ -->
+<audio id="bgm" src="assets/audio/Snowman.mp3" loop preload="auto" style="display:none"></audio>
+<button id="bgm-toggle" aria-label="Toggle music" style="position:fixed;bottom:20px;right:20px;z-index:9999;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ff2d6f,#b0155c);border:2px solid #fff;color:#fff;font-size:24px;cursor:pointer;box-shadow:0 6px 22px rgba(255,45,111,0.6);display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif">♪</button>
+<script>
+(function(){
+  var a = document.getElementById('bgm');
+  var btn = document.getElementById('bgm-toggle');
+  if (!a || !btn) return;
+  a.volume = 0.55;
+  a.loop = true;
+
+  function updateIcon(){
+    btn.textContent = a.paused ? '♪' : '❚❚';
+  }
+  function play(){
+    a.play().then(updateIcon).catch(function(e){ console.log('audio fail:', e.name); });
+  }
+  function toggle(){
+    if (a.paused) play();
+    else { a.pause(); updateIcon(); }
+  }
+  btn.addEventListener('click', toggle);
+  a.addEventListener('play', updateIcon);
+  a.addEventListener('pause', updateIcon);
+  // auto play attempt
+  play();
+  // first interaction fallback (browser policy)
+  var firstTap = function(){
+    if (a.paused) play();
+    document.removeEventListener('touchstart', firstTap);
+    document.removeEventListener('click', firstTap);
+  };
+  document.addEventListener('touchstart', firstTap, { once: true });
+  document.addEventListener('click', firstTap, { once: true });
+})();
+</script>
+
+</body>
+</html>
