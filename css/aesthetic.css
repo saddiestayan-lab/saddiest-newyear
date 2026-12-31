@@ -1000,3 +1000,15 @@ button, a, select { min-height: 44px; min-width: 44px; }
 @media (max-width: 640px) {
   button, a, select { min-height: 44px; }
 }
+
+/* ensure title visible */
+.home-title {
+  opacity: 1 !important;
+  visibility: visible !important;
+  -webkit-text-fill-color: transparent !important;
+  background: linear-gradient(90deg, #ffd1e8, #fff, #7ab8ff, #ffd1e8) !important;
+  background-size: 300% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  animation: gradient-shift 6s linear infinite !important;
+}
