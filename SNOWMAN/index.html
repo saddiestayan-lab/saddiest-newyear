@@ -21,6 +21,17 @@
   #webgl-canvas-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
   body > *:not(#shared-bg-container):not(#webgl-canvas-container) { position: relative; z-index: 1; }
 </style>
+
+<style id="critical-inline">
+  /* CRITICAL inline — overrides everything for hero visibility */
+  #saddiest-home { opacity: 1 !important; visibility: visible !important; display: flex !important; min-height: 100vh !important; position: relative !important; z-index: 100 !important; pointer-events: auto !important; padding: 100px 20px 60px !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; }
+  #saddiest-home .home-hero { opacity: 1 !important; visibility: visible !important; display: block !important; position: relative !important; z-index: 101 !important; pointer-events: auto !important; }
+  #saddiest-home .home-title { opacity: 1 !important; visibility: visible !important; display: block !important; color: #ffd1e8 !important; -webkit-text-fill-color: #ffd1e8 !important; background: none !important; font-size: clamp(34px, 9vw, 68px) !important; font-family: 'Orbitron', sans-serif !important; font-weight: 900 !important; letter-spacing: 5px !important; text-shadow: 0 0 30px rgba(255,45,111,0.9) !important; margin: 0 0 12px !important; }
+  #countdown { display: flex !important; gap: 12px !important; opacity: 1 !important; visibility: visible !important; }
+  .home-cta { display: flex !important; flex-direction: column !important; gap: 12px !important; opacity: 1 !important; visibility: visible !important; }
+  .home-btn { display: block !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+</style>
+
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
@@ -32,9 +43,9 @@
 <div id="saddiest-cursor">❄</div>
 
 <!-- ═══ HERO SECTION ═══ -->
-<section id="saddiest-home" id="main-content">
+<section id="saddiest-home">
   <div class="home-hero tilt-card" data-tilt>
-    <h1 class="home-title" id="hero-title">SADDIEST ERA</h1>
+    <h1 class="home-title" id="hero-title" style="color:#ffd1e8 !important;-webkit-text-fill-color:#ffd1e8 !important;opacity:1 !important;visibility:visible !important;display:block !important;position:relative !important;z-index:100 !important;background:none !important">SADDIEST ERA</h1>
     <p class="home-sub">New Year 2027 · 800+ Subscribers</p>
 
     <div id="countdown">
