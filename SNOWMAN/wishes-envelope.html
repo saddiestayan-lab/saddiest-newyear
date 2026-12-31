@@ -1,88 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Envelope — SADDIEST ERA 2027</title>
-<meta name="theme-color" content="#04060f">
-<link rel="stylesheet" href="css/wishes.css">
 <link rel="stylesheet" href="css/aesthetic.css">
-<link rel="stylesheet" href="css/emergency-fix.css">
-<link rel="stylesheet" href="css/touch-fix.css">
 <style>
-  #shared-bg-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-  body > *:not(#shared-bg-container) { position: relative; z-index: 1; }
-</style>
-</head>
-<body>
-<a href="wishes-party.html" class="back-link">← BACK</a>
-<div class="page-steps">
-  <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div>
+body { background: #04060f; color: #f4f7ff; font-family: Rajdhani, sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 80px 20px; }
+.card { background: rgba(18,22,38,0.6); border: 1px solid rgba(200,220,255,0.28); border-radius: 26px; padding: 40px 30px; max-width: 620px; width: 100%; text-align: center; backdrop-filter: blur(20px); }
+.envelope-box { background: linear-gradient(160deg,#c92c74,#6a1038); border-radius: 12px; padding: 30px 20px; margin: 20px 0; box-shadow: 0 24px 70px rgba(0,0,0,0.65); }
+.sheet { background: linear-gradient(180deg,#fffef8,#f4ead6); color: #2c1a2e; padding: 22px 18px; border-radius: 8px; font-size: 12px; line-height: 1.7; }
+.sheet h3 { font-size: 14px; margin: 0 0 12px; color: #6a1038; letter-spacing: 1.5px; }
+.btn { display: block; margin: 24px auto 0; padding: 16px 30px; font-family: Orbitron, sans-serif; font-size: 13px; letter-spacing: 2.5px; font-weight: 800; color: #fff; background: linear-gradient(135deg,#ff2d6f,#b0155c); border: 1px solid #ff9ec4; border-radius: 16px; text-decoration: none; text-align: center; }
+.back { position: fixed; top: 18px; left: 18px; padding: 10px 18px; background: rgba(18,22,38,0.7); border: 1px solid rgba(200,220,255,0.3); border-radius: 12px; color: #f4f7ff; text-decoration: none; font-family: Orbitron, sans-serif; font-size: 11px; letter-spacing: 2px; }
+.wm { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); text-align: center; font-family: Orbitron, sans-serif; opacity: 0.55; }
+.wm-main { font-size: 10px; letter-spacing: 3px; color: #ffd1e8; }
+.wm-sub { font-size: 8px; letter-spacing: 2.5px; color: #7ab8ff; }
+</style></head><body>
+<a href="wishes-party.html" class="back">← BACK</a>
+<div class="card">
+<div class="envelope-box">
+<div class="sheet">
+<h3>HAPPY NEW YEAR, LORD NICK</h3>
+<p>THIS YEARS BRING HAPPINESS LOVE AND JOY IN YOUR LIFE .</p>
+<p>AND GOD GAVE YOU STRENGTH AND BEAUTY MORE ..</p>
+<p>GOD DO COMPLETE YOUR ALL WISHES</p>
+<p>I'M A SUBSCRIBER OF YOUR CHANNEL</p>
 </div>
-<div id="shared-bg-container"></div>
-<div class="page-bg-glow"></div>
-
-<div class="page-wrap" style="flex-direction:column">
-  <div class="envelope-stage">
-    <div class="envelope">
-      <div class="envelope-flap"></div>
-      <div class="envelope-body"></div>
-      <div class="envelope-sheet">
-        <h3>HAPPY NEW YEAR, LORD NICK</h3>
-        <p>THIS YEARS BRING HAPPINESS LOVE AND JOY IN YOUR LIFE .</p>
-        <p>AND GOD GAVE YOU STRENGTH AND BEAUTY MORE ..</p>
-        <p>GOD DO COMPLETE YOUR ALL WISHES</p>
-        <p>I'M A SUBSCRIBER OF YOUR CHANNEL</p>
-      </div>
-    </div>
-  </div>
-  <a class="big-btn" id="btn-claim-final" href="wishes-setup.html" style="text-decoration:none;display:inline-block;text-align:center">SEND WISHES TO OWNER AND CLAIM YOUR NEW YEAR FILE</a>
 </div>
-
-<div id="saddiest-watermark">
-  <div class="wm-main">MADE BY SADDIEST</div>
-  <div class="wm-sub">PRODUCED BY NICK</div>
+<a href="wishes-setup.html" class="btn">SEND WISHES TO OWNER AND CLAIM YOUR NEW YEAR FILE</a>
 </div>
-
-
-
-
-<!-- ═══ AUDIO FIX ═══ -->
-<audio id="bgm" src="assets/audio/Snowman.mp3" loop preload="auto" style="display:none"></audio>
-<button id="bgm-toggle" aria-label="Toggle music" style="position:fixed;bottom:20px;right:20px;z-index:9999;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ff2d6f,#b0155c);border:2px solid #fff;color:#fff;font-size:24px;cursor:pointer;box-shadow:0 6px 22px rgba(255,45,111,0.6);display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif">♪</button>
-<script>
-(function(){
-  var a = document.getElementById('bgm');
-  var btn = document.getElementById('bgm-toggle');
-  if (!a || !btn) return;
-  a.volume = 0.55;
-  a.loop = true;
-
-  function updateIcon(){
-    btn.textContent = a.paused ? '♪' : '❚❚';
-  }
-  function play(){
-    a.play().then(updateIcon).catch(function(e){ console.log('audio fail:', e.name); });
-  }
-  function toggle(){
-    if (a.paused) play();
-    else { a.pause(); updateIcon(); }
-  }
-  btn.addEventListener('click', toggle);
-  a.addEventListener('play', updateIcon);
-  a.addEventListener('pause', updateIcon);
-  // auto play attempt
-  play();
-  // first interaction fallback (browser policy)
-  var firstTap = function(){
-    if (a.paused) play();
-    document.removeEventListener('touchstart', firstTap);
-    document.removeEventListener('click', firstTap);
-  };
-  document.addEventListener('touchstart', firstTap, { once: true });
-  document.addEventListener('click', firstTap, { once: true });
-})();
-</script>
-
-</body>
-</html>
+<div class="wm"><div class="wm-main">MADE BY SADDIEST</div><div class="wm-sub">PRODUCED BY NICK</div></div>
+</body></html>
