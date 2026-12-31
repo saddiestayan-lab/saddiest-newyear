@@ -197,12 +197,8 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
   <script src="js/main.js"></script>
 
 <!-- HUD -->
-<div id="hud-top-right">
-  <button id="btn-wishes" aria-label="Open Wishes by Saddiest" class="glass-btn">WISHES BY SADDIEST</button>
-</div>
-<div id="hud-top-center">
-  <button id="btn-princess" aria-label="Open Princess section" class="glass-btn gold">SPECIAL SECTION FOR MY PRINCESS</button>
-</div>
+
+
 
 <!-- FLOW A -->
 <div id="wish-root" class="overlay-root hidden">
@@ -752,53 +748,7 @@ if ('serviceWorker' in navigator) {
 <script src="js/music-gate.js"></script>
 
 <!-- ═══ FLOATING CTA BUTTONS (always visible) ═══ -->
-<div id="saddiest-floating-cta" style="
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 9999;
-  display: flex;
-  gap: 10px;
-  padding: 10px;
-  background: rgba(18, 22, 38, 0.7);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(200, 220, 255, 0.3);
-  border-radius: 16px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 45, 111, 0.2);
-">
-  <button id="float-wishes" style="
-    padding: 12px 22px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #ff2d6f, #b0155c);
-    color: #fff;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: 800;
-    cursor: pointer;
-    text-transform: uppercase;
-    box-shadow: 0 6px 20px rgba(255, 45, 111, 0.5);
-    transition: transform 0.2s ease, box-shadow 0.3s ease;
-  ">🎁 Wishes</button>
-  <button id="float-princess" style="
-    padding: 12px 22px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #ffc857, #c98a1a);
-    color: #1b1200;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: 800;
-    cursor: pointer;
-    text-transform: uppercase;
-    box-shadow: 0 6px 20px rgba(255, 200, 87, 0.5);
-    transition: transform 0.2s ease, box-shadow 0.3s ease;
-  ">👑 Princess</button>
-</div>
+
 
 <script>
 (function(){
