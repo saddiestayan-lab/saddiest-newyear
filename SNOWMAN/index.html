@@ -494,8 +494,36 @@ setTimeout(function(){
 </script>
 
 
-<script src="https://cdn.jsdelivr.net/npm/eruda"></script>
-<script>eruda.init();</script>
+
+
+
+<div id="dbg-status" style="position:fixed;top:70px;left:10px;right:10px;background:rgba(0,0,0,0.92);color:#0f0;font:11px monospace;padding:10px;z-index:99998;max-height:40vh;overflow:auto;white-space:pre-wrap;border:1px solid #0f0;border-radius:6px;"></div>
+<script>
+(function(){
+  var el = document.getElementById('dbg-status');
+  function log(msg){ el.textContent += msg + '\n'; }
+
+  // collect errors
+  window.addEventListener('error', function(e){
+    log('ERROR: ' + e.message + ' @ ' + (e.filename||'').split('/').pop() + ':' + e.lineno);
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    log('REJECT: ' + (e.reason && e.reason.message || e.reason));
+  });
+
+  setTimeout(function(){
+    var c = document.getElementById('webgl-canvas-container');
+    var cv = document.querySelector('canvas');
+    log('canvas container: ' + (c ? 'exists h=' + c.offsetHeight : 'NULL'));
+    log('canvas tag: ' + (cv ? cv.width + 'x' + cv.height + ' style-h=' + cv.style.height : 'NONE'));
+    log('THREE: ' + (typeof window.THREE));
+    log('scripts: ' + document.scripts.length);
+    log('body overflow: ' + getComputedStyle(document.body).overflowY);
+    log('home section: ' + (document.getElementById('saddiest-home') ? 'exists' : 'missing'));
+    log('--- done ---');
+  }, 2500);
+})();
+</script>
 
 </body>
 </html>
