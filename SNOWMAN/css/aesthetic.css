@@ -1074,3 +1074,19 @@ button, a, select { min-height: 44px; min-width: 44px; }
   position: relative !important;
   z-index: 50 !important;
 }
+
+/* ═══ FIX: mobile pointer-events — parent auto, children auto, no none ═══ */
+#saddiest-home {
+  pointer-events: auto !important;
+}
+#saddiest-home .home-hero {
+  pointer-events: auto !important;
+}
+#saddiest-home .home-cta {
+  pointer-events: auto !important;
+}
+#saddiest-home .home-btn {
+  pointer-events: auto !important;
+  -webkit-tap-highlight-color: rgba(255, 45, 111, 0.3) !important;
+  touch-action: manipulation !important;
+}
