@@ -57,24 +57,41 @@
 <script src="js/force-nav.js"></script>
 
 <!-- hidden audio for Snowman song -->
-<audio id="snowman-audio" loop preload="auto" style="display:none">
-  <source src="assets/audio/Snowman.mp3" type="audio/mpeg">
-</audio>
-<script src="js/audio.js"></script>
+
+
+
+
+<!-- FIXED AUDIO -->
+<audio id="snowman-audio" src="assets/audio/Snowman.mp3" loop preload="auto" style="display:none"></audio>
+<button id="snowman-music-btn" onclick="window.__playMusic && window.__playMusic()" style="position:fixed;bottom:90px;right:20px;z-index:9999;width:52px;height:52px;border-radius:50%;background:rgba(255,45,111,0.9);border:2px solid #fff;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 20px rgba(255,45,111,0.5);display:flex;align-items:center;justify-content:center" title="Play music">🎵</button>
 <script>
-(function(){
-  function tryPlay(){
-    var a = document.getElementById('snowman-audio');
-    if (a && a.paused) {
-      a.volume = 0.5;
-      a.loop = true;
-      a.play().catch(function(){});
-    }
-  }
-  document.addEventListener('click', tryPlay, { once: true });
-  document.addEventListener('touchstart', tryPlay, { once: true });
-  setTimeout(tryPlay, 1500);
-})();
+window.__playMusic = function(){
+  var a = document.getElementById('snowman-audio');
+  if (!a) return;
+  a.volume = 0.55;
+  a.loop = true;
+  if (a.paused) { a.play().then(function(){ document.getElementById('snowman-music-btn').textContent = '⏸'; }).catch(function(e){ console.error('audio play fail', e); }); }
+  else { a.pause(); document.getElementById('snowman-music-btn').textContent = '🎵'; }
+};
+document.addEventListener('DOMContentLoaded', function(){
+  var a = document.getElementById('snowman-audio');
+  if (!a) return;
+  var btn = document.getElementById('snowman-music-btn');
+  a.addEventListener('play', function(){ if (btn) btn.textContent = '⏸'; });
+  a.addEventListener('pause', function(){ if (btn) btn.textContent = '🎵'; });
+  // auto-play attempt
+  a.volume = 0.55;
+  a.loop = true;
+  a.play().then(function(){ if (btn) btn.textContent = '⏸'; }).catch(function(){});
+  // on first user interaction
+  var firstTap = function(){
+    a.play().then(function(){ if (btn) btn.textContent = '⏸'; }).catch(function(){});
+    document.removeEventListener('click', firstTap);
+    document.removeEventListener('touchstart', firstTap);
+  };
+  document.addEventListener('click', firstTap, { once: true });
+  document.addEventListener('touchstart', firstTap, { once: true });
+});
 </script>
 
 </body>

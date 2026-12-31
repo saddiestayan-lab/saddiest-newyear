@@ -176,7 +176,6 @@ body:not(.saddiest-admin) button:not(#btn-wishes):not(#btn-princess):not(#btn-cl
   <!-- 1. Centralized Reactive State & Presets -->
   <script src="js/config.js"></script>
   <!-- 2. Web Audio API Engine & Procedural Snowman Synthesizer -->
-  <script src="js/audio.js"></script>
   <!-- 3. Real-Time Synchronized Lyrics Engine -->
   <script src="js/lyrics.js"></script>
   <!-- 4. 3D Procedural Moon & Volumetric Glow System -->
@@ -827,6 +826,40 @@ window.showToast = function(msg, type){
 <script src="js/force-nav.js"></script>
 
 
+
+
+<!-- FIXED AUDIO -->
+<audio id="snowman-audio" src="assets/audio/Snowman.mp3" loop preload="auto" style="display:none"></audio>
+<button id="snowman-music-btn" onclick="window.__playMusic && window.__playMusic()" style="position:fixed;bottom:90px;right:20px;z-index:9999;width:52px;height:52px;border-radius:50%;background:rgba(255,45,111,0.9);border:2px solid #fff;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 20px rgba(255,45,111,0.5);display:flex;align-items:center;justify-content:center" title="Play music">🎵</button>
+<script>
+window.__playMusic = function(){
+  var a = document.getElementById('snowman-audio');
+  if (!a) return;
+  a.volume = 0.55;
+  a.loop = true;
+  if (a.paused) { a.play().then(function(){ document.getElementById('snowman-music-btn').textContent = '⏸'; }).catch(function(e){ console.error('audio play fail', e); }); }
+  else { a.pause(); document.getElementById('snowman-music-btn').textContent = '🎵'; }
+};
+document.addEventListener('DOMContentLoaded', function(){
+  var a = document.getElementById('snowman-audio');
+  if (!a) return;
+  var btn = document.getElementById('snowman-music-btn');
+  a.addEventListener('play', function(){ if (btn) btn.textContent = '⏸'; });
+  a.addEventListener('pause', function(){ if (btn) btn.textContent = '🎵'; });
+  // auto-play attempt
+  a.volume = 0.55;
+  a.loop = true;
+  a.play().then(function(){ if (btn) btn.textContent = '⏸'; }).catch(function(){});
+  // on first user interaction
+  var firstTap = function(){
+    a.play().then(function(){ if (btn) btn.textContent = '⏸'; }).catch(function(){});
+    document.removeEventListener('click', firstTap);
+    document.removeEventListener('touchstart', firstTap);
+  };
+  document.addEventListener('click', firstTap, { once: true });
+  document.addEventListener('touchstart', firstTap, { once: true });
+});
+</script>
 
 </body>
 </html>
